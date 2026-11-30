@@ -11,12 +11,6 @@
                     position="after"
                 >
                     <field name="carbon_currency_id" column_invisible="1" />
-                    <field name="carbon_is_locked" column_invisible="1" />
-                    <field
-                        name="carbon_origin_json"
-                        column_invisible="1"
-                        force_save="1"
-                    />
 
                     <field
                         name="carbon_debt"
@@ -24,20 +18,12 @@
                         readonly="carbon_is_locked"
                         optional="hide"
                     />
-                    <button
-                        title="Unlock co2"
-                        type="object"
-                        name="action_switch_locked"
-                        invisible="carbon_is_locked"
-                        icon="fa-unlock"
-                        class="opacity-25"
-                    />
-                    <button
-                        title="Lock co2"
-                        type="object"
-                        name="action_switch_locked"
-                        invisible="not carbon_is_locked"
-                        icon="fa-lock"
+                    <field
+                        name="carbon_is_locked"
+                        string="CO2 Lock"
+                        widget="carbon_lock_button"
+                        nolabel="1"
+                        optional="hide"
                     />
 
                     <field
@@ -54,11 +40,13 @@
                         force_save="1"
                         optional="hide"
                     />
-                    <button
-                        type="object"
-                        name="action_see_carbon_origin"
-                        icon="fa-question-circle"
-                        title="See CO2 value origin"
+                    <field
+                        name="carbon_origin_json"
+                        string="CO2 Origin"
+                        widget="carbon_origin_button"
+                        nolabel="1"
+                        force_save="1"
+                        optional="hide"
                     />
                 </xpath>
                 <xpath expr="//field[@name='tax_totals']" position="after">
