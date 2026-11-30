@@ -3,7 +3,7 @@ from typing import Any
 
 from lxml import etree
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import unquote
 
@@ -53,10 +53,7 @@ class CarbonMixin(models.AbstractModel):
     _carbon_types = ["in", "out"]
     _fallback_records = []
     _carbon_enable_page = True
-    _carbon_enable_distribution = False
-    _carbon_enable_distribution_template = (
-        False  # Need _carbon_enable_distribution to be enabled
-    )
+    _carbon_enable_distribution_template = False
 
     # TODO: Thinks about compute this from env['carbon.line.mixin']._get_computation_levels_mapping()
     @api.model
@@ -72,37 +69,29 @@ class CarbonMixin(models.AbstractModel):
             "res.country",
         ]
 
-    @api.constrains(
-        "carbon_in_use_distribution",
-        "carbon_in_distribution_template_id",
-        "carbon_in_distribution_line_ids",
-    )
-    def _check_carbon_in_distribution(self):
-        for record in self.filtered("carbon_in_use_distribution"):
-            if template := record.carbon_in_distribution_template_id:
-                template._check_carbon_distribution()
-            elif not record.has_valid_carbon_distribution("in"):
-                raise ValidationError(
-                    _(
-                        "The total percentage of distribution lines must be equal to 100% (for carbon `in`)"
-                    )
-                )
+    def _check_carbon_manual_distribution(self, carbon_types: list[str] | None = None):
+        """Distribution lines, when any, must total 100% (or the template be valid).
 
-    @api.constrains(
-        "carbon_out_use_distribution",
-        "carbon_out_distribution_template_id",
-        "carbon_out_distribution_line_ids",
-    )
-    def _check_carbon_out_distribution(self):
-        for record in self.filtered("carbon_out_use_distribution"):
-            if template := record.carbon_out_distribution_template_id:
-                template._check_carbon_distribution()
-            elif not record.has_valid_carbon_distribution("out"):
-                raise ValidationError(
-                    _(
-                        "The total percentage of distribution lines must be equal to 100% (for carbon `out`)"
+        Not an ``api.constrains``: lines generated from the template are only
+        created after ``super().create/write``.
+        """
+        carbon_types = carbon_types if carbon_types is not None else self._carbon_types
+        for carbon_type in carbon_types:
+            for record in self:
+                if template := record[f"carbon_{carbon_type}_distribution_template_id"]:
+                    template._check_carbon_distribution()
+                elif record._get_distribution_lines(
+                    carbon_type
+                ) and not record.has_valid_carbon_distribution(carbon_type):
+                    raise ValidationError(
+                        _(
+                            "The total percentage of distribution lines must be equal to 100% (for carbon `in`)"
+                        )
+                        if carbon_type == "in"
+                        else _(
+                            "The total percentage of distribution lines must be equal to 100% (for carbon `out`)"
+                        )
                     )
-                )
 
     @api.model
     def _get_available_carbon_compute_methods(self) -> list[tuple[str, str]]:
@@ -129,6 +118,21 @@ class CarbonMixin(models.AbstractModel):
             ),
             ("recent_value_id", "!=", False),
         ]
+
+    def _get_carbon_line_factor_domain(self) -> tuple[str, list[str]]:
+        """Allowed factors domain for distribution lines edited in the record form.
+
+        :return: the domain (string, record fields prefixed with ``parent.``)
+            and the record fields it uses
+        """
+        parent_fields = []
+        domain = []
+        for leaf in self._get_allowed_factors_domain():
+            if isinstance(leaf, list | tuple) and isinstance(leaf[2], unquote):
+                parent_fields.append(str(leaf[2]))
+                leaf = (leaf[0], leaf[1], unquote(f"parent.{leaf[2]}"))
+            domain.append(leaf)
+        return str(domain), parent_fields
 
     def _get_uom_filtered_factors_domain(self, uom_field=None, uom_id=None):
         """Filter physical EF on product uom & weight + include monetary ones. Argument uom_field should be str value. If uom_id is provided, it will be used instead of uom_field."""
@@ -185,7 +189,10 @@ class CarbonMixin(models.AbstractModel):
     # --------------------------------------------
     #           General/Purchase value
     # --------------------------------------------
-    carbon_in_is_manual = fields.Boolean(default=False)
+    # Set mode: the record defines its own distribution (lines or template)
+    carbon_in_is_manual = fields.Boolean(
+        compute="_compute_carbon_in_is_manual", store=True
+    )
     carbon_in_mode = fields.Selection(
         selection=[
             ("auto", "Automatic"),
@@ -195,20 +202,11 @@ class CarbonMixin(models.AbstractModel):
         compute="_compute_carbon_in_mode",
         store=True,
     )  # TODO: rename selection list with a migration script for XML consistency (once tha values are finalized)
-    carbon_in_factor_id = fields.Many2one(
-        "carbon.factor",
-        string="Emission Factor Purchases",
-        ondelete="set null",
-        domain=lambda self: str(self._get_allowed_factors_domain()),
-    )
     carbon_in_fallback_reference = fields.Reference(
         selection="_selection_fallback_model", readonly=True, string="Fallback record"
     )
     carbon_in_value_origin = fields.Char(string="Value origin", readonly=True)
 
-    carbon_in_use_distribution = fields.Boolean(
-        default=False, string="Use Distribution", help="Todo: add help"
-    )
     carbon_in_distribution_template_id = fields.Many2one(
         "carbon.distribution.template",
         string="Distribution Template Purchases",
@@ -220,15 +218,24 @@ class CarbonMixin(models.AbstractModel):
         "Distribution lines IN",
         auto_join=True,
         domain="[('carbon_type', '=', 'in')]",
+        copy=True,
     )
     carbon_in_has_valid_distribution = fields.Boolean(
         compute="_compute_carbon_in_has_valid_distribution"
+    )
+    carbon_in_factor_value = fields.Float(
+        string="Emission Factor Value Purchases",
+        compute="_compute_carbon_in_factor_value",
+        help="Distribution percentage-weighted value of the emission factors "
+        "(own distribution in Set mode, else the fallback record's one)",
     )
 
     # --------------------------------------------
     #                   Sales value
     # --------------------------------------------
-    carbon_out_is_manual = fields.Boolean(default=False)
+    carbon_out_is_manual = fields.Boolean(
+        compute="_compute_carbon_out_is_manual", store=True
+    )
     carbon_out_mode = fields.Selection(
         selection=[
             ("auto", "Automatic"),
@@ -238,20 +245,11 @@ class CarbonMixin(models.AbstractModel):
         compute="_compute_carbon_out_mode",
         store=True,
     )
-    carbon_out_factor_id = fields.Many2one(
-        "carbon.factor",
-        string="Emission Factor Sales",
-        ondelete="set null",
-        domain=lambda self: str(self._get_allowed_factors_domain()),
-    )
     carbon_out_fallback_reference = fields.Reference(
         selection="_selection_fallback_model", readonly=True, string="Fallback record "
     )
     carbon_out_value_origin = fields.Char(string="Value origin ", readonly=True)
 
-    carbon_out_use_distribution = fields.Boolean(
-        default=False, string="Use Distribution "
-    )
     carbon_out_distribution_template_id = fields.Many2one(
         "carbon.distribution.template",
         string="Distribution Template Sales",
@@ -263,9 +261,16 @@ class CarbonMixin(models.AbstractModel):
         "Distribution lines OUT",
         auto_join=True,
         domain="[('carbon_type', '=', 'out')]",
+        copy=True,
     )
     carbon_out_has_valid_distribution = fields.Boolean(
         compute="_compute_carbon_out_has_valid_distribution"
+    )
+    carbon_out_factor_value = fields.Float(
+        string="Emission Factor Value Sales",
+        compute="_compute_carbon_out_factor_value",
+        help="Distribution percentage-weighted value of the emission factors "
+        "(own distribution in Set mode, else the fallback record's one)",
     )
 
     # --------------------------------------------
@@ -290,6 +295,41 @@ class CarbonMixin(models.AbstractModel):
                 record.has_valid_carbon_distribution("out")
             )
 
+    @api.depends(
+        "carbon_in_is_manual",
+        "carbon_in_fallback_reference",
+        "carbon_in_distribution_line_ids.percentage",
+        "carbon_in_distribution_line_ids.factor_id.carbon_value",
+    )
+    def _compute_carbon_in_factor_value(self):
+        for record in self:
+            record.carbon_in_factor_value = record._get_carbon_factor_value("in")
+
+    @api.depends(
+        "carbon_out_is_manual",
+        "carbon_out_fallback_reference",
+        "carbon_out_distribution_line_ids.percentage",
+        "carbon_out_distribution_line_ids.factor_id.carbon_value",
+    )
+    def _compute_carbon_out_factor_value(self):
+        for record in self:
+            record.carbon_out_factor_value = record._get_carbon_factor_value("out")
+
+    def _get_carbon_factor_value(self, carbon_type: str) -> float:
+        """Percentage-weighted emission factor value of the distribution used
+        by the record: its own one in Set mode, else the fallback record's one.
+        """
+        self.ensure_one()
+        record = self
+        if not record[f"carbon_{carbon_type}_is_manual"]:
+            record = record[f"carbon_{carbon_type}_fallback_reference"]
+            if not record:
+                return 0.0
+        return sum(
+            line.percentage * line.factor_id.carbon_value
+            for line in record._get_distribution_lines(carbon_type)
+        )
+
     # It is possible to override the 2 following methods with some rules
     #     - The override should call super() or at least the abstract method correctly
     #     - You can add depends to trigger changes for records in 'auto' mode
@@ -297,6 +337,26 @@ class CarbonMixin(models.AbstractModel):
     #         GOOD > @api.depends('product_tmpl_id.carbon_value', 'product_tmpl_id.carbon_in_compute_method', etc...)
     #         BAD  > @api.depends('product_tmpl_id')
     #         common related fields are: 'value', 'compute_method', 'uom_id', 'monetary_currency_id'
+
+    @api.depends(
+        "carbon_in_distribution_line_ids", "carbon_in_distribution_template_id"
+    )
+    def _compute_carbon_in_is_manual(self):
+        for record in self:
+            record.carbon_in_is_manual = bool(
+                record.carbon_in_distribution_template_id
+                or record._get_distribution_lines("in")
+            )
+
+    @api.depends(
+        "carbon_out_distribution_line_ids", "carbon_out_distribution_template_id"
+    )
+    def _compute_carbon_out_is_manual(self):
+        for record in self:
+            record.carbon_out_is_manual = bool(
+                record.carbon_out_distribution_template_id
+                or record._get_distribution_lines("out")
+            )
 
     @api.depends("carbon_in_is_manual")
     def _compute_carbon_in_mode(self):
@@ -405,15 +465,13 @@ class CarbonMixin(models.AbstractModel):
     def generate_origin_string(self, path: list[Any], carbon_type: str) -> str:
         str_path = " > ".join([rec._get_record_description() for rec in path])
         last_record = path[-1]
-        if last_record[f"carbon_{carbon_type}_use_distribution"]:
-            if template := last_record[
-                f"carbon_{carbon_type}_distribution_template_id"
-            ]:
-                str_path += " > " + template.name + " " + _("(Distribution)")
-            else:
-                str_path += " > " + _("Distribution")
+        lines = last_record._get_distribution_lines(carbon_type)
+        if template := last_record[f"carbon_{carbon_type}_distribution_template_id"]:
+            str_path += " > " + template.name + " " + _("(Distribution)")
+        elif len(lines) == 1:
+            str_path += " > " + lines.factor_id.name
         else:
-            str_path += " > " + last_record[f"carbon_{carbon_type}_factor_id"].name
+            str_path += " > " + _("Distribution")
         return str_path
 
     # --------------------------------------------
@@ -426,7 +484,44 @@ class CarbonMixin(models.AbstractModel):
         self.ensure_one()
         return self._description + (f": {self.name}" if hasattr(self, "name") else "")
 
+    def _prepare_carbon_distribution_line_vals(
+        self, carbon_type: str, factor, percentage: float
+    ) -> dict:
+        self.ensure_one()
+        return {
+            "factor_id": factor.id,
+            "carbon_type": carbon_type,
+            "percentage": percentage,
+            "res_model": self._name,
+            "res_id": self.id,
+            f"res_{carbon_type}_id": self.id,
+        }
+
+    def _carbon_distribution_line_commands(
+        self, carbon_type: str, factor, percentage: float = 1.0
+    ) -> list:
+        """One2many commands for create/write vals setting the distribution to
+        a single line (100% by default). Called on a record, its existing lines
+        of `carbon_type` are deleted; on an empty recordset (create), only the
+        line is created."""
+        if self:
+            self.ensure_one()
+        return [
+            Command.delete(line.id)
+            for line in (self and self._get_distribution_lines(carbon_type))
+        ] + [
+            Command.create(
+                {
+                    "factor_id": factor.id,
+                    "carbon_type": carbon_type,
+                    "percentage": percentage,
+                    "res_model": self._name,
+                }
+            )
+        ]
+
     def auto_carbon_distribution(self, carbon_types: list[str] = None):
+        """Copy the distribution template lines on manual records"""
         # Avoid recursion
         if self.env.context.get("auto_carbon_distribution"):
             return
@@ -438,54 +533,16 @@ class CarbonMixin(models.AbstractModel):
         self = self.with_context(auto_carbon_distribution=True)
         for record in self:
             for carbon_type in carbon_types:
-                if record[f"carbon_{carbon_type}_is_manual"]:
-                    if not record[f"carbon_{carbon_type}_use_distribution"]:
-                        if factor := record[f"carbon_{carbon_type}_factor_id"]:
-                            record._get_distribution_lines(carbon_type).unlink()
-                            lines_vals_list.append(
-                                {
-                                    "factor_id": factor.id,
-                                    "carbon_type": carbon_type,
-                                    "percentage": 1,
-                                    "res_model": record._name,
-                                    "res_id": record.id,
-                                    f"res_{carbon_type}_id": record.id,
-                                }
-                            )
-                        else:
-                            if not self.env.context.get("auto_carbon_distribution"):
-                                raise UserError(
-                                    self.env._(
-                                        "Missing carbon factor for %(record_description)s (carbon type: %(carbon_type)s)",
-                                        record_description=record._get_record_description(),
-                                        carbon_type=carbon_type,
-                                    )
-                                )
-                    else:
-                        if template := record[
-                            f"carbon_{carbon_type}_distribution_template_id"
-                        ]:
-                            record._get_distribution_lines(carbon_type).unlink()
-                            for template_line in template.carbon_distribution_line_ids:
-                                lines_vals_list.append(
-                                    {
-                                        "factor_id": template_line.factor_id.id,
-                                        "carbon_type": carbon_type,
-                                        "percentage": template_line.percentage,
-                                        "res_model": record._name,
-                                        "res_id": record.id,
-                                        f"res_{carbon_type}_id": record.id,
-                                    }
-                                )
-                        elif not record._get_distribution_lines(carbon_type):
-                            if not self.env.context.get("auto_carbon_distribution"):
-                                raise UserError(
-                                    self.env._(
-                                        "Missing carbon distribution for %(record_description)s (carbon type: %(carbon_type)s)",
-                                        record_description=record._get_record_description(),
-                                        carbon_type=carbon_type,
-                                    )
-                                )
+                if template := record[f"carbon_{carbon_type}_distribution_template_id"]:
+                    record._get_distribution_lines(carbon_type).unlink()
+                    lines_vals_list += [
+                        record._prepare_carbon_distribution_line_vals(
+                            carbon_type,
+                            template_line.factor_id,
+                            template_line.percentage,
+                        )
+                        for template_line in template.carbon_distribution_line_ids
+                    ]
         self.env["carbon.distribution.line"].create(lines_vals_list)
 
     # --------------------------------------------
@@ -495,23 +552,31 @@ class CarbonMixin(models.AbstractModel):
     def write(self, vals):
         res = super().write(vals)
         # We only recompute values for carbon types that have been modified
-        fields = (
-            "carbon_{}_factor_id",
-            "carbon_{}_use_distribution",
-            "carbon_{}_distribution_template_id",
+        self.auto_carbon_distribution(
+            carbon_types=[
+                carbon_type
+                for carbon_type in self._carbon_types
+                if f"carbon_{carbon_type}_distribution_template_id" in vals
+            ]
         )
-        carbon_types = [
-            carbon_type
-            for carbon_type in self._carbon_types
-            if any(f.format(carbon_type) in vals for f in fields)
-        ]
-        self.auto_carbon_distribution(carbon_types=carbon_types)
+        check_fields = (
+            "carbon_{}_distribution_template_id",
+            "carbon_{}_distribution_line_ids",
+        )
+        self._check_carbon_manual_distribution(
+            [
+                carbon_type
+                for carbon_type in self._carbon_types
+                if any(f.format(carbon_type) in vals for f in check_fields)
+            ]
+        )
         return res
 
     @api.model_create_multi
     def create(self, vals_list):
         res = super().create(vals_list)
         res.auto_carbon_distribution()
+        res._check_carbon_manual_distribution()
         return res
 
     # --------------------------------------------
@@ -621,10 +686,6 @@ class CarbonMixin(models.AbstractModel):
             "in": cls.env._("Purchases"),
             "out": cls.env._("Sales"),
         }
-        SET_VAR_NAME = cls.env._("Set")
-        UNDEFINED_VAR_NAME = cls.env._("Undefined")
-        MODE_VAR_NAME = cls.env._("Mode")
-        EMISSION_FACTOR_VAR_NAME = cls.env._("Emission Factor")
         OTHER_VAR_NAME = cls.env._("Other")
         SUSTAINABILITY_VAR_NAME = cls.env._("Sustainability")
         DISTRIBUTION_TEMPLATE_VAR_NAME = cls.env._("Distribution Template")
@@ -647,7 +708,10 @@ class CarbonMixin(models.AbstractModel):
         invisible_fields = [
             "model_name",
         ]
-        invisible_carbon_type_fields = ["carbon_{carbon_type}_mode"]
+        invisible_carbon_type_fields = [
+            "carbon_{carbon_type}_mode",
+            "carbon_{carbon_type}_is_manual",
+        ]
         invisible_fields.extend(
             [
                 field.format(carbon_type=carbon_type)
@@ -659,69 +723,17 @@ class CarbonMixin(models.AbstractModel):
         for field_name in invisible_fields:
             etree.SubElement(group, "field", invisible="1", name=field_name)
 
+        # Factors allowed on the lines, evaluated against the parent record
+        factor_domain, parent_fields = model._get_carbon_line_factor_domain()
+        for field_name in parent_fields:
+            etree.SubElement(group, "field", invisible="1", name=field_name)
+
         other_group_name_mapping = {}
 
         for carbon_type in carbon_types:
             carbon_type_group = etree.SubElement(
                 group, "group", string=CARBON_TYPE_NAME_MAPPING[carbon_type]
             )
-
-            etree.SubElement(
-                carbon_type_group,
-                "label",
-                **{"for": f"carbon_{carbon_type}_is_manual", "string": MODE_VAR_NAME},
-            )
-
-            div = etree.SubElement(
-                carbon_type_group, "div", **{"class": "gap-1 d-inline-flex ml-3"}
-            )
-
-            etree.SubElement(
-                div,
-                "div",
-                **{
-                    "class": "opacity-50 mr-2",
-                    "invisible": f"not carbon_{carbon_type}_is_manual",
-                },
-            ).text = UNDEFINED_VAR_NAME
-            etree.SubElement(
-                div,
-                "div",
-                **{
-                    "invisible": f"carbon_{carbon_type}_is_manual",
-                    "style": "font-weight: bold;",
-                },
-            ).text = UNDEFINED_VAR_NAME
-
-            etree.SubElement(
-                div,
-                "field",
-                **{
-                    "class": "",
-                    "name": f"carbon_{carbon_type}_is_manual",
-                    "nolabel": "1",
-                    "style": "margin-left: 8px;",
-                    "widget": "boolean_toggle",
-                    "options": "{'autosave': False}",
-                },
-            )
-
-            etree.SubElement(
-                div,
-                "div",
-                **{
-                    "class": "opacity-50",
-                    "invisible": f"carbon_{carbon_type}_is_manual",
-                },
-            ).text = SET_VAR_NAME
-            etree.SubElement(
-                div,
-                "div",
-                **{
-                    "invisible": f"not carbon_{carbon_type}_is_manual",
-                    "style": "font-weight: bold;",
-                },
-            ).text = SET_VAR_NAME
 
             etree.SubElement(
                 carbon_type_group,
@@ -733,74 +745,51 @@ class CarbonMixin(models.AbstractModel):
                 },
             )
 
-            if cls._carbon_enable_distribution:
+            if cls._carbon_enable_distribution_template:
                 etree.SubElement(
                     carbon_type_group,
                     "field",
                     **{
-                        "name": f"carbon_{carbon_type}_use_distribution",
-                        "invisible": f"not carbon_{carbon_type}_is_manual",
+                        "name": f"carbon_{carbon_type}_distribution_template_id",
+                        "string": DISTRIBUTION_TEMPLATE_VAR_NAME,
                     },
                 )
 
-            etree.SubElement(
+            distribution_field = etree.SubElement(
                 carbon_type_group,
                 "field",
                 **{
-                    "invisible": f"not carbon_{carbon_type}_is_manual {f'or carbon_{carbon_type}_use_distribution' if cls._carbon_enable_distribution else ''}",
-                    "name": f"carbon_{carbon_type}_factor_id",
-                    "string": EMISSION_FACTOR_VAR_NAME,
-                    "required": f"carbon_{carbon_type}_is_manual {f'and not carbon_{carbon_type}_use_distribution' if cls._carbon_enable_distribution else ''}",
+                    "colspan": "2",
+                    "context": f"{{'default_carbon_type': '{carbon_type}', 'default_res_model': model_name, 'default_res_id': id}}",
+                    "name": f"carbon_{carbon_type}_distribution_line_ids",
+                    "nolabel": "1",
                 },
+                **{
+                    "readonly": f"carbon_{carbon_type}_distribution_template_id",
+                }
+                if cls._carbon_enable_distribution_template
+                else {},
             )
-            # Distribution field (if enabled)
-            if cls._carbon_enable_distribution:
-                if cls._carbon_enable_distribution_template:
-                    etree.SubElement(
-                        carbon_type_group,
-                        "field",
-                        **{
-                            "name": f"carbon_{carbon_type}_distribution_template_id",
-                            "string": DISTRIBUTION_TEMPLATE_VAR_NAME,
-                            "invisible": f"not carbon_{carbon_type}_is_manual or not carbon_{carbon_type}_use_distribution",
-                        },
-                    )
+            list_element = etree.SubElement(
+                distribution_field, "list", editable="bottom"
+            )
+            etree.SubElement(
+                list_element, "field", name="factor_id", domain=factor_domain
+            )
+            etree.SubElement(
+                list_element, "field", name="percentage", widget="percentage"
+            )
 
-                distribution_field = etree.SubElement(
-                    carbon_type_group,
-                    "field",
-                    **{
-                        "colspan": "2",
-                        "context": f"{{'default_carbon_type': '{carbon_type}', 'default_res_model': model_name, 'default_res_id': id}}",
-                        "invisible": f"not carbon_{carbon_type}_is_manual or not carbon_{carbon_type}_use_distribution",
-                        "name": f"carbon_{carbon_type}_distribution_line_ids",
-                        "nolabel": "1",
-                        "required": f"carbon_{carbon_type}_use_distribution {f'and not carbon_{carbon_type}_distribution_template_id' if cls._carbon_enable_distribution_template else ''}",
-                    },
-                    **{
-                        "readonly": f"carbon_{carbon_type}_distribution_template_id",
-                    }
-                    if cls._carbon_enable_distribution_template
-                    else {},
-                )
-                list_element = etree.SubElement(
-                    distribution_field, "list", editable="bottom"
-                )
-                etree.SubElement(list_element, "field", name="factor_id")
-                etree.SubElement(
-                    list_element, "field", name="percentage", widget="percentage"
-                )
-
-                # Hidden fields
-                etree.SubElement(
-                    list_element, "field", column_invisible="1", name="carbon_type"
-                )
-                etree.SubElement(
-                    list_element,
-                    "field",
-                    column_invisible="1",
-                    name="res_model",
-                )
+            # Hidden fields
+            etree.SubElement(
+                list_element, "field", column_invisible="1", name="carbon_type"
+            )
+            etree.SubElement(
+                list_element,
+                "field",
+                column_invisible="1",
+                name="res_model",
+            )
 
         other_group = etree.SubElement(
             parent_element,

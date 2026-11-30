@@ -8,7 +8,7 @@
                 <span class="me-2">
                     <span
                         style="font-size: 1em;"
-                        t-out="'{:.2f}'.format(product.carbon_out_factor_id.carbon_value)"
+                        t-out="'{:.2f}'.format(product.carbon_out_factor_value)"
                     />
                     <span style="font-size: 0.8em;">kgCO2e</span>
                 </span>
@@ -23,7 +23,7 @@
                 <span>
                     <span
                         style="font-size: 0.8em;"
-                        t-out="'{:.2f}'.format(product.carbon_out_factor_id.carbon_value)"
+                        t-out="'{:.2f}'.format(product.carbon_out_factor_value)"
                     />
                     <span style="font-size: 0.6em;">kgCO2e</span>
                 </span>
@@ -41,7 +41,7 @@
                 <span class="me-2">
                     <span
                         style="font-size: 0.8em;"
-                        t-out="'{:.2f}'.format(product.carbon_out_factor_id.carbon_value)"
+                        t-out="'{:.2f}'.format(product.carbon_out_factor_value)"
                     />
                     <span style="font-size: 0.6em;">kgCO2e</span>
                 </span>
@@ -56,7 +56,7 @@
                 <span class="me-2">
                     <span
                         style="font-size: 0.6em;"
-                        t-out="'{:.2f}'.format(product.carbon_out_factor_id.carbon_value)"
+                        t-out="'{:.2f}'.format(product.carbon_out_factor_value)"
                     />
                     <span style="font-size: 0.4em;">kgCO2e</span>
                 </span>

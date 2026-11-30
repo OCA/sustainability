@@ -6,58 +6,61 @@
             <field name="code">600001</field>
             <field name="account_type">expense</field>
             <field name="company_ids" eval="[Command.link(ref('base.main_company'))]" />
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_hebergement_restauration"
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'account.account', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_hebergement_restauration'), 'percentage': 1})]"
             />
         </record>
         <record id="product.product_product_12" model="product.product">
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_chaise_bois_textile" />
+            <field
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.product', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_chaise_bois_textile'), 'percentage': 1})]"
+            />
         </record>
         <record
             id="product.product_delivery_01_product_template"
             model="product.template"
         >
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_chaise_plastique" />
+            <field
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.template', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_chaise_plastique'), 'percentage': 1})]"
+            />
         </record>
         <record id="product.consu_delivery_03" model="product.product">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_table_representative"
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.product', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_table_representative'), 'percentage': 1})]"
             />
         </record>
         <record id="product.consu_delivery_01" model="product.product">
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_canape_textile" />
+            <field
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.product', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_canape_textile'), 'percentage': 1})]"
+            />
         </record>
         <record id="product.product_category_5" model="product.category">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_table_representative"
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.category', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_table_representative'), 'percentage': 1})]"
             />
         </record>
         <record id="product.product_category_4" model="product.category">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_assurance_service_bancaires_conseil_honoraires"
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.category', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_assurance_service_bancaires_conseil_honoraires'), 'percentage': 1})]"
             />
         </record>
         <record id="product.product_category_3" model="product.category">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_assurance_service_bancaires_conseil_honoraires"
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'product.category', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_assurance_service_bancaires_conseil_honoraires'), 'percentage': 1})]"
             />
         </record>
         <record id="base.main_company" model="res.company">
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_global_fallback" />
+            <field
+                name="carbon_in_distribution_line_ids"
+                eval="[Command.create({'res_model': 'res.company', 'carbon_type': 'in', 'factor_id': ref('carbon_factor_global_fallback'), 'percentage': 1})]"
+            />
         </record>
 
         <!-- edit partner of a demo invoice to have an example of product.template computation.level

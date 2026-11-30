@@ -34,14 +34,7 @@ patch(PosOrderline.prototype, {
         const productId = this.product_id.id;
         productQuantities[productId] = (productQuantities[productId] || 0) + 1;
 
-        if (
-            this.product_id.carbon_out_factor_id &&
-            this.product_id.carbon_out_factor_id.carbon_value
-        ) {
-            this.carbon_value = this.product_id.carbon_out_factor_id.carbon_value;
-        } else {
-            this.carbon_value = 0;
-        }
+        this.carbon_value = this.product_id.carbon_out_factor_value || 0;
     },
 
     getDisplayData() {

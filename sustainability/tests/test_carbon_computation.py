@@ -60,8 +60,11 @@ class TestCarbonComputation(CarbonCommon):
                 "standard_price": 55.00,
                 "type": "consu",
                 "uom_id": cls.uom_unit.id,
-                "carbon_in_factor_id": cls.carbon_factor_plastic_chair.id,
-                "carbon_in_is_manual": True,
+                "carbon_in_distribution_line_ids": cls.env[
+                    "product.product"
+                ]._carbon_distribution_line_commands(
+                    "in", cls.carbon_factor_plastic_chair
+                ),
             }
         )
 

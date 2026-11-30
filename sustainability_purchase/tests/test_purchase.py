@@ -57,7 +57,11 @@ class TestCarbonPurchase(CarbonPurchaseCommon):
                     min_qty=1,
                     partner_id=self.purchase_partner_2.id,
                     price=100,
-                    carbon_in_factor_id=self.purchase_carbon_factor_monetary_1.id,
+                    carbon_in_distribution_line_ids=self.env[
+                        "product.supplierinfo"
+                    ]._carbon_distribution_line_commands(
+                        "in", self.purchase_carbon_factor_monetary_1
+                    ),
                 )
             ),
         ]
@@ -98,14 +102,20 @@ class TestCarbonPurchase(CarbonPurchaseCommon):
                     min_qty=1,
                     partner_id=self.purchase_partner_3.id,
                     price=100,
-                    carbon_in_factor_id=self.purchase_carbon_factor_monetary_1.id,
+                    carbon_in_distribution_line_ids=self.env[
+                        "product.supplierinfo"
+                    ]._carbon_distribution_line_commands(
+                        "in", self.purchase_carbon_factor_monetary_1
+                    ),
                 )
             ),
         ]
         self.purchase_purchase_order_3.action_recompute_carbon()
         self.assertEqual(round(self.purchase_purchase_order_3.carbon_debt, 2), 500)
 
-        self.purchase_product_template_3.seller_ids[0].carbon_in_factor_id = False
+        self.purchase_product_template_3.seller_ids[
+            0
+        ].carbon_in_distribution_line_ids.unlink()
         self.purchase_purchase_order_3.action_recompute_carbon()
         self.assertEqual(round(self.purchase_purchase_order_3.carbon_debt, 2), 1500)
 

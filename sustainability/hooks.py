@@ -54,8 +54,6 @@ CARBON_MIXIN_STORED_FIELDS = {
         "carbon_out_mode": ("selection", False, "auto"),  # stored computed
         "carbon_in_is_manual": ("boolean", False, None),
         "carbon_out_is_manual": ("boolean", False, None),
-        "carbon_in_use_distribution": ("boolean", False, None),
-        "carbon_out_use_distribution": ("boolean", False, None),
     },
     "carbon.line.mixin": {
         "carbon_debt": ("monetary", False, 0.0),  # stored computed

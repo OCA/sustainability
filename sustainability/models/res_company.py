@@ -11,8 +11,6 @@ class ResCompany(models.Model):
             ("monetary", "Monetary"),
         ]
 
-    carbon_in_is_manual = fields.Boolean(default=True)
-    carbon_out_is_manual = fields.Boolean(default=True)
     carbon_default_data_uncertainty_percentage = fields.Float(default=0.0)
 
     invoice_report_footer = fields.Html(translate=True)
@@ -59,10 +57,11 @@ class ResCompany(models.Model):
                         ],
                     }
                 )
-            vals["carbon_in_factor_id"] = carbon_factor.id
-            vals["carbon_out_factor_id"] = carbon_factor.id
-            vals["carbon_in_is_manual"] = True
-            vals["carbon_out_is_manual"] = True
+            for carbon_type in self._carbon_types:
+                vals.setdefault(
+                    f"carbon_{carbon_type}_distribution_line_ids",
+                    self._carbon_distribution_line_commands(carbon_type, carbon_factor),
+                )
 
         return super().create(vals_list)
 

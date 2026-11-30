@@ -84,14 +84,10 @@ class CarbonDistributionTemplate(models.Model):
         domain = [
             "|",
                 "&",
-                "&",
                     ("carbon_in_is_manual", "=", True),
-                    ("carbon_in_use_distribution", "=", True),
                     ("carbon_in_distribution_template_id", "in", self.ids),
                 "&",
-                "&",
                     ("carbon_out_is_manual", "=", True),
-                    ("carbon_out_use_distribution", "=", True),
                     ("carbon_out_distribution_template_id", "in", self.ids),
         ]
         # fmt: on
