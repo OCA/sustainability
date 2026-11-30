@@ -40,11 +40,12 @@
                     readonly="1"
                     digits="[13,2]"
                 />
-                <button
-                    type="object"
-                    name="action_see_carbon_origin"
-                    icon="fa-question-circle"
-                    title="See CO2 value origin"
+                <field
+                    name="carbon_origin_json"
+                    string="CO2 Origin"
+                    widget="carbon_origin_button"
+                    nolabel="1"
+                    optional="hide"
                 />
                 <field name="carbon_currency_id" column_invisible="1" />
             </xpath>
