@@ -62,7 +62,9 @@ class TestCarbonVendorsBill(CarbonCommon):
                 street="123 Vendor Street",
                 city="Vendor City",
                 country_id=cls.env.ref("base.us").id,
-                carbon_in_factor_id=cls.vendor_carbon_factor_vendor_1.id,
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.vendor_carbon_factor_vendor_1)
+                .id,
             )
         )
 
@@ -78,7 +80,9 @@ class TestCarbonVendorsBill(CarbonCommon):
                 name="Vendor Product 1",
                 categ_id=cls.vendor_product_category_1.id,
                 list_price=100.0,
-                carbon_in_factor_id=cls.vendor_carbon_factor_product_1.id,
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.vendor_carbon_factor_product_1)
+                .id,
             )
         )
         # Vendor Product Product

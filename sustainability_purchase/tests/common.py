@@ -116,7 +116,9 @@ class CarbonPurchaseCommon(CarbonCommon):
                 street="133 Test Street 3",
                 city="Test City 3",
                 country_id=cls.env.ref("base.us").id,
-                carbon_in_factor_id=cls.purchase_carbon_factor_monetary_3.id,
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.purchase_carbon_factor_monetary_3)
+                .id,
             )
         )
         cls.purchase_partner_4 = cls.env["res.partner"].create(
@@ -137,18 +139,16 @@ class CarbonPurchaseCommon(CarbonCommon):
             )
         )
         cls.kg_uom_id = cls.env.ref("uom.product_uom_kgm")
-        cls.purchase_product_template_1 = cls.env[
-            "product.template"
-        ].create(
+        cls.purchase_product_template_1 = cls.env["product.template"].create(
             dict(
                 categ_id=cls.purchase_product_category_1.id,
                 name="Wooden Chair",
                 uom_id=cls.kg_uom_id.id,
                 uom_po_id=cls.kg_uom_id.id,
                 list_price=100,
-                carbon_in_factor_id=cls.purchase_carbon_factor_monetary_product_1.id,
-                carbon_in_is_manual=True,  # TODO: Should not be there... Fix in carbon_mixin.py
-                carbon_in_mode="manual",  # TODO: Should not be there... Fix in carbon_mixin.py
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.purchase_carbon_factor_monetary_product_1)
+                .id,
                 seller_ids=[
                     Command.create(
                         dict(
@@ -157,7 +157,11 @@ class CarbonPurchaseCommon(CarbonCommon):
                             min_qty=1,
                             partner_id=cls.purchase_partner_1.id,
                             price=100,
-                            carbon_in_factor_id=cls.purchase_carbon_factor_monetary_1.id,
+                            carbon_in_distribution_id=cls.env["carbon.distribution"]
+                            ._create_single_factor(
+                                cls.purchase_carbon_factor_monetary_1
+                            )
+                            .id,
                         )
                     ),
                     Command.create(
@@ -167,7 +171,11 @@ class CarbonPurchaseCommon(CarbonCommon):
                             min_qty=1,
                             partner_id=cls.purchase_partner_2.id,
                             price=100,
-                            carbon_in_factor_id=cls.purchase_carbon_factor_monetary_2.id,
+                            carbon_in_distribution_id=cls.env["carbon.distribution"]
+                            ._create_single_factor(
+                                cls.purchase_carbon_factor_monetary_2
+                            )
+                            .id,
                         )
                     ),
                     Command.create(
@@ -187,9 +195,9 @@ class CarbonPurchaseCommon(CarbonCommon):
             dict(
                 name="Wooden Table",
                 seller_ids=[],
-                carbon_in_factor_id=cls.purchase_carbon_factor_monetary_2.id,
-                carbon_in_is_manual=True,
-                carbon_in_mode="manual",
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.purchase_carbon_factor_monetary_2)
+                .id,
             )
         )
         cls.purchase_product_template_3 = cls.purchase_product_template_1.copy()
@@ -197,9 +205,9 @@ class CarbonPurchaseCommon(CarbonCommon):
             dict(
                 name="Wooden Fork",
                 seller_ids=[],
-                carbon_in_factor_id=cls.purchase_carbon_factor_monetary_3.id,
-                carbon_in_is_manual=True,
-                carbon_in_mode="manual",
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.purchase_carbon_factor_monetary_3)
+                .id,
             )
         )
         cls.purchase_product_template_4 = cls.purchase_product_template_1.copy()
@@ -207,9 +215,9 @@ class CarbonPurchaseCommon(CarbonCommon):
             dict(
                 name="Wooden Spoon",
                 seller_ids=[],
-                carbon_in_factor_id=cls.purchase_carbon_factor_monetary_4.id,
-                carbon_in_is_manual=True,
-                carbon_in_mode="manual",
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.purchase_carbon_factor_monetary_4)
+                .id,
             )
         )
 

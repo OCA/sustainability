@@ -34,10 +34,12 @@ class TestLineOrigin(CarbonCommon):
                 "standard_price": 9.00,
                 "uom_id": cls.uom_meter.id,
                 "weight": 3,
-                "carbon_in_factor_id": cls.carbon_factor_kilogram.id,
-                "carbon_in_is_manual": True,
-                "carbon_out_factor_id": cls.carbon_factor_kilogram.id,
-                "carbon_out_is_manual": True,
+                "carbon_in_distribution_id": cls.env["carbon.distribution"]
+                ._create_single_factor(cls.carbon_factor_kilogram)
+                .id,
+                "carbon_out_distribution_id": cls.env["carbon.distribution"]
+                ._create_single_factor(cls.carbon_factor_kilogram)
+                .id,
             }
         )
 

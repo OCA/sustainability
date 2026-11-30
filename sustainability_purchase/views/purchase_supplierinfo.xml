@@ -8,10 +8,9 @@
             <field name="arch" type="xml">
                 <xpath expr="//list" position="inside">
                     <field
-                        name="carbon_in_factor_id"
-                        string="Emission Factor"
+                        name="carbon_in_factor_value"
+                        string="Emission Factor Value"
                         optional="hide"
-                        widget="many2one"
                     />
                 </xpath>
             </field>

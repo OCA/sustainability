@@ -4,17 +4,6 @@ from odoo import api, fields, models
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    carbon_in_factor_id = fields.Many2one(
-        string="Emission Factor Purchases",
-        related="company_id.carbon_in_factor_id",
-        readonly=False,
-    )
-    carbon_out_factor_id = fields.Many2one(
-        string="Emission Factor Sales",
-        related="company_id.carbon_out_factor_id",
-        readonly=False,
-    )
-
     invoice_report_footer = fields.Html(
         related="company_id.invoice_report_footer",
         readonly=False,
@@ -46,6 +35,17 @@ class ResConfigSettings(models.TransientModel):
     module_sustainability_stock = fields.Boolean()
     module_sustainability_purchase_stock = fields.Boolean()
     module_sustainability_sale = fields.Boolean()
+
+    def action_open_company_carbon_distribution(self):
+        """Company default CO2e distributions are edited on the company form"""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "res.company",
+            "res_id": self.company_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
 
     @api.depends("company_id")
     def _compute_available_modules(self):

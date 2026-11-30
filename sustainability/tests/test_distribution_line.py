@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from odoo import Command
+from odoo.exceptions import ValidationError
 
 from odoo.addons.sustainability.tests.common import CarbonCommon
 
@@ -56,27 +57,35 @@ class TestDistributionLine(CarbonCommon):
             ]
         )
 
-        cls.carbon_distribution_template = cls.env[
-            "carbon.distribution.template"
-        ].create(
+        cls.carbon_distribution = cls.env["carbon.distribution"].create(
             dict(
                 name="Distribution Test",
                 carbon_distribution_line_ids=[
                     Command.create(
                         dict(
-                            res_model="carbon.distribution.template",
-                            carbon_type="template",
                             factor_id=cls.carbon_factor_b.id,
                             percentage=0.3,
                         )
                     ),
                     Command.create(
                         dict(
-                            res_model="carbon.distribution.template",
-                            carbon_type="template",
                             factor_id=cls.carbon_factor_c.id,
                             percentage=0.7,
                         )
+                    ),
+                ],
+            )
+        )
+
+        cls.carbon_distribution_50_50 = cls.env["carbon.distribution"].create(
+            dict(
+                name="Distribution 50/50",
+                carbon_distribution_line_ids=[
+                    Command.create(
+                        dict(factor_id=cls.carbon_factor_b.id, percentage=0.5)
+                    ),
+                    Command.create(
+                        dict(factor_id=cls.carbon_factor_c.id, percentage=0.5)
                     ),
                 ],
             )
@@ -120,99 +129,37 @@ class TestDistributionLine(CarbonCommon):
             ]
         )
 
-    def test_product_auto_carbon_distribution_in_from_factor(self):
-        self.product_product.write(
-            {
-                "carbon_in_is_manual": True,
-                "carbon_in_factor_id": self.carbon_factor_a.id,
-            }
+    def test_single_factor_distribution(self):
+        distribution = self.env["carbon.distribution"]._create_single_factor(
+            self.carbon_factor_a
         )
-        distribution = self.product_product.carbon_in_distribution_line_ids
-        self.assertEqual(len(distribution), 1)
-        self.assertEqual(distribution.factor_id, self.carbon_factor_a)
-        self.assertEqual(distribution.percentage, 1.0)
-        self.assertEqual(distribution.carbon_type, "in")
-        self.assertEqual(distribution.res_model, "product.product")
-        self.assertEqual(distribution.res_id, self.product_product.id)
-        self.assertEqual(distribution.res_in_id, self.product_product.id)
-        self.assertEqual(distribution.res_out_id, False)
+        self.product_product.carbon_in_distribution_id = distribution
+        lines = (
+            self.product_product.carbon_in_distribution_id.carbon_distribution_line_ids
+        )
+        self.assertEqual(distribution.name, self.carbon_factor_a.name)
+        self.assertEqual(lines.factor_id, self.carbon_factor_a)
+        self.assertEqual(lines.percentage, 1.0)
 
-    def test_product_auto_carbon_distribution_in_from_distribution_template(self):
-        self.product_product.write(
-            {
-                "carbon_in_is_manual": True,
-                "carbon_in_use_distribution": True,
-                "carbon_in_distribution_template_id": self.carbon_distribution_template.id,
-            }
-        )
-        distributions = self.product_product.carbon_in_distribution_line_ids.sorted(
-            "percentage"
-        )
-        self.assertEqual(len(distributions), 2)
-        self.assertEqual(distributions[0].factor_id, self.carbon_factor_b)
-        self.assertEqual(distributions[0].percentage, 0.3)
-        self.assertEqual(distributions[0].carbon_type, "in")
-        self.assertEqual(distributions[0].res_model, "product.product")
-        self.assertEqual(distributions[0].res_id, self.product_product.id)
-        self.assertEqual(distributions[0].res_in_id, self.product_product.id)
-        self.assertEqual(distributions[0].res_out_id, False)
-        self.assertEqual(distributions[1].factor_id, self.carbon_factor_c)
-        self.assertEqual(distributions[1].percentage, 0.7)
-        self.assertEqual(distributions[1].carbon_type, "in")
-        self.assertEqual(distributions[1].res_model, "product.product")
-        self.assertEqual(distributions[1].res_id, self.product_product.id)
-        self.assertEqual(distributions[1].res_in_id, self.product_product.id)
-        self.assertEqual(distributions[1].res_out_id, False)
-
-    def test_product_auto_carbon_distribution_out_from_factor(self):
-        self.product_product.write(
-            {
-                "carbon_out_is_manual": True,
-                "carbon_out_factor_id": self.carbon_factor_a.id,
-            }
-        )
-        distribution = self.product_product.carbon_out_distribution_line_ids
-        self.assertEqual(len(distribution), 1)
-        self.assertEqual(distribution.factor_id, self.carbon_factor_a)
-        self.assertEqual(distribution.percentage, 1.0)
-        self.assertEqual(distribution.carbon_type, "out")
-        self.assertEqual(distribution.res_model, "product.product")
-        self.assertEqual(distribution.res_id, self.product_product.id)
-        self.assertEqual(distribution.res_in_id, False)
-        self.assertEqual(distribution.res_out_id, self.product_product.id)
-
-    def test_product_auto_carbon_distribution_out_from_distribution_template(self):
-        self.product_product.write(
-            {
-                "carbon_out_is_manual": True,
-                "carbon_out_use_distribution": True,
-                "carbon_out_distribution_template_id": self.carbon_distribution_template.id,
-            }
-        )
-        distributions = self.product_product.carbon_out_distribution_line_ids.sorted(
-            "percentage"
-        )
-        self.assertEqual(len(distributions), 2)
-        self.assertEqual(distributions[0].factor_id, self.carbon_factor_b)
-        self.assertEqual(distributions[0].percentage, 0.3)
-        self.assertEqual(distributions[0].carbon_type, "out")
-        self.assertEqual(distributions[0].res_model, "product.product")
-        self.assertEqual(distributions[0].res_id, self.product_product.id)
-        self.assertEqual(distributions[0].res_in_id, False)
-        self.assertEqual(distributions[0].res_out_id, self.product_product.id)
-        self.assertEqual(distributions[1].factor_id, self.carbon_factor_c)
-        self.assertEqual(distributions[1].percentage, 0.7)
-        self.assertEqual(distributions[1].carbon_type, "out")
-        self.assertEqual(distributions[1].res_model, "product.product")
-        self.assertEqual(distributions[1].res_id, self.product_product.id)
-        self.assertEqual(distributions[1].res_in_id, False)
-        self.assertEqual(distributions[1].res_out_id, self.product_product.id)
+    def test_shared_distribution(self):
+        self.product_product.carbon_out_distribution_id = self.carbon_distribution
+        self.expense_account.carbon_in_distribution_id = self.carbon_distribution
+        # 6 * 0.3 + 10 * 0.7
+        self.assertAlmostEqual(self.product_product.carbon_out_factor_value, 8.8)
+        self.assertAlmostEqual(self.expense_account.carbon_in_factor_value, 8.8)
+        self.carbon_distribution.carbon_distribution_line_ids.filtered(
+            lambda line: line.factor_id == self.carbon_factor_b
+        ).factor_id = self.carbon_factor_a
+        # 4 * 0.3 + 10 * 0.7
+        self.assertAlmostEqual(self.product_product.carbon_out_factor_value, 8.2)
+        self.assertAlmostEqual(self.expense_account.carbon_in_factor_value, 8.2)
 
     def test_account_without_distribution(self):
         self.expense_account.write(
             {
-                "carbon_in_is_manual": True,
-                "carbon_in_factor_id": self.carbon_factor_a.id,
+                "carbon_in_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_a)
+                .id,
             }
         )
         self.check_sign(self.account_move)
@@ -226,29 +173,10 @@ class TestDistributionLine(CarbonCommon):
         self.assertEqual(carbon_origins.signed_value, 400.0)  # 4 * 100
         self.assertEqual(carbon_origins.distribution, 1.0)
 
-    def test_account_with_distribution_line(self):
+    def test_account_with_distribution_50_50(self):
         self.expense_account.write(
             {
-                "carbon_in_is_manual": True,
-                "carbon_in_use_distribution": True,
-                "carbon_in_distribution_line_ids": [
-                    Command.create(
-                        dict(
-                            res_model="account.account",
-                            carbon_type="in",
-                            factor_id=self.carbon_factor_b.id,
-                            percentage=0.5,
-                        )
-                    ),
-                    Command.create(
-                        dict(
-                            res_model="account.account",
-                            carbon_type="in",
-                            factor_id=self.carbon_factor_c.id,
-                            percentage=0.5,
-                        )
-                    ),
-                ],
+                "carbon_in_distribution_id": self.carbon_distribution_50_50.id,
             }
         )
         self.check_sign(self.account_move)
@@ -264,12 +192,10 @@ class TestDistributionLine(CarbonCommon):
         self.assertEqual(carbon_origins[1].signed_value, 500.0)  # 10 * 100 * 0.5
         self.assertEqual(carbon_origins[1].distribution, 0.5)
 
-    def test_account_with_distribution_template(self):
+    def test_account_with_distribution_30_70(self):
         self.expense_account.write(
             {
-                "carbon_in_is_manual": True,
-                "carbon_in_use_distribution": True,
-                "carbon_in_distribution_template_id": self.carbon_distribution_template.id,
+                "carbon_in_distribution_id": self.carbon_distribution.id,
             }
         )
         self.check_sign(self.account_move)
@@ -288,8 +214,9 @@ class TestDistributionLine(CarbonCommon):
     def test_product_without_out_distribution(self):
         self.product_product.write(
             {
-                "carbon_out_is_manual": True,
-                "carbon_out_factor_id": self.carbon_factor_a.id,
+                "carbon_out_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_a)
+                .id,
             }
         )
         self.check_sign(self.account_move_product)
@@ -303,29 +230,10 @@ class TestDistributionLine(CarbonCommon):
         self.assertEqual(carbon_origins.signed_value, -400.0)  # 4 * 100
         self.assertEqual(carbon_origins.distribution, 1.0)
 
-    def test_product_with_out_distribution_line(self):
+    def test_product_with_out_distribution_50_50(self):
         self.product_product.write(
             {
-                "carbon_out_is_manual": True,
-                "carbon_out_use_distribution": True,
-                "carbon_out_distribution_line_ids": [
-                    Command.create(
-                        dict(
-                            res_model="product.product",
-                            carbon_type="out",
-                            factor_id=self.carbon_factor_b.id,
-                            percentage=0.5,
-                        )
-                    ),
-                    Command.create(
-                        dict(
-                            res_model="product.product",
-                            carbon_type="out",
-                            factor_id=self.carbon_factor_c.id,
-                            percentage=0.5,
-                        )
-                    ),
-                ],
+                "carbon_out_distribution_id": self.carbon_distribution_50_50.id,
             }
         )
         self.check_sign(self.account_move_product)
@@ -341,12 +249,10 @@ class TestDistributionLine(CarbonCommon):
         self.assertEqual(carbon_origins[1].signed_value, -500.0)  # 10 * 100 * 0.5
         self.assertEqual(carbon_origins[1].distribution, 0.5)
 
-    def test_product_with_out_distribution_template(self):
+    def test_product_with_out_distribution_30_70(self):
         self.product_product.write(
             {
-                "carbon_out_is_manual": True,
-                "carbon_out_use_distribution": True,
-                "carbon_out_distribution_template_id": self.carbon_distribution_template.id,
+                "carbon_out_distribution_id": self.carbon_distribution.id,
             }
         )
         self.check_sign(self.account_move_product)
@@ -361,3 +267,41 @@ class TestDistributionLine(CarbonCommon):
         self.assertEqual(carbon_origins[0].distribution, 0.3)
         self.assertEqual(carbon_origins[1].signed_value, -700.0)  # 10 * 100 * 0.7
         self.assertEqual(carbon_origins[1].distribution, 0.7)
+
+    def test_is_manual_from_distribution(self):
+        self.assertFalse(self.product_product.carbon_in_is_manual)
+        self.assertEqual(self.product_product.carbon_in_mode, "auto")
+        self.product_product.write(
+            {
+                "carbon_in_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_a)
+                .id,
+            }
+        )
+        self.assertTrue(self.product_product.carbon_in_is_manual)
+        self.assertEqual(self.product_product.carbon_in_mode, "manual")
+        self.product_product.carbon_in_distribution_id = False
+        self.assertFalse(self.product_product.carbon_in_is_manual)
+        self.assertEqual(self.product_product.carbon_in_mode, "auto")
+
+    def test_distribution_must_total_100(self):
+        with self.assertRaises(ValidationError):
+            self.env["carbon.distribution"].create(
+                dict(
+                    name="Invalid",
+                    carbon_distribution_line_ids=[
+                        Command.create(
+                            dict(factor_id=self.carbon_factor_b.id, percentage=0.5)
+                        ),
+                    ],
+                )
+            )
+
+    def test_factor_value(self):
+        self.product_product.write(
+            {
+                "carbon_out_distribution_id": self.carbon_distribution.id,
+            }
+        )
+        # 6 * 0.3 + 10 * 0.7
+        self.assertAlmostEqual(self.product_product.carbon_out_factor_value, 8.8)

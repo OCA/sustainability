@@ -12,23 +12,15 @@
                 <app string="Sustainability" name="sustainability">
                     <block title="Accounting">
                         <setting
-                            string="Default CO2e inbound factor"
-                            help="Used as a fallback value"
+                            string="Default CO2e distributions"
+                            help="Used as a fallback value, defined on the company (Sustainability tab)"
                         >
-                            <field
-                                name="carbon_in_factor_id"
-                                string="Emission Factor"
-                                options="{'no_create': True}"
-                            />
-                        </setting>
-                        <setting
-                            string="Default CO2e outbound factor"
-                            help="Used as a fallback value for sales"
-                        >
-                            <field
-                                name="carbon_out_factor_id"
-                                string="Emission Factor"
-                                options="{'no_create': True}"
+                            <button
+                                name="action_open_company_carbon_distribution"
+                                type="object"
+                                string="Configure"
+                                icon="oi-arrow-right"
+                                class="btn-link"
                             />
                         </setting>
                         <setting

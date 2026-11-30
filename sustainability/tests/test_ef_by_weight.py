@@ -163,7 +163,9 @@ class TestEFByWeight(CarbonCommon):
                 name="EF By Weight Product 1",
                 categ_id=cls.ef_by_weight_product_category_1.id,
                 list_price=100.0,
-                carbon_in_factor_id=cls.ef_by_weight_carbon_factor.id,
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.ef_by_weight_carbon_factor)
+                .id,
             )
         )
         cls.ef_by_weight_product_product_1 = cls.env["product.product"].search(
@@ -172,8 +174,9 @@ class TestEFByWeight(CarbonCommon):
 
         cls.ef_by_weight_product_product_1.write(
             dict(
-                carbon_in_is_manual=True,
-                carbon_in_factor_id=cls.ef_by_weight_carbon_factor.id,
+                carbon_in_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.ef_by_weight_carbon_factor)
+                .id,
                 weight=1,
             )
         )

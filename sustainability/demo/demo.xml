@@ -1,63 +1,136 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data noupdate="1">
+        <record
+            id="carbon_distribution_hebergement_restauration"
+            model="carbon.distribution"
+        >
+            <field name="name">Hébergement et restauration</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_hebergement_restauration'), 'percentage': 1})]"
+            />
+        </record>
+        <record
+            id="carbon_distribution_chaise_bois_textile"
+            model="carbon.distribution"
+        >
+            <field name="name">Chaise bois textile</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_chaise_bois_textile'), 'percentage': 1})]"
+            />
+        </record>
+        <record id="carbon_distribution_chaise_plastique" model="carbon.distribution">
+            <field name="name">Chaise plastique</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_chaise_plastique'), 'percentage': 1})]"
+            />
+        </record>
+        <record
+            id="carbon_distribution_table_representative"
+            model="carbon.distribution"
+        >
+            <field name="name">Table représentative</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_table_representative'), 'percentage': 1})]"
+            />
+        </record>
+        <record id="carbon_distribution_canape_textile" model="carbon.distribution">
+            <field name="name">Canapé textile</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_canape_textile'), 'percentage': 1})]"
+            />
+        </record>
+        <record
+            id="carbon_distribution_assurance_service_bancaires_conseil_honoraires"
+            model="carbon.distribution"
+        >
+            <field
+                name="name"
+            >Assurance, services bancaires, conseil et honoraires</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_assurance_service_bancaires_conseil_honoraires'), 'percentage': 1})]"
+            />
+        </record>
+        <record id="carbon_distribution_global_fallback" model="carbon.distribution">
+            <field name="name">Global Emission Factor Fallback</field>
+            <!-- clear first: reloading the demo must not add a second line -->
+            <field
+                name="carbon_distribution_line_ids"
+                eval="[Command.clear(), Command.create({'factor_id': ref('carbon_factor_global_fallback'), 'percentage': 1})]"
+            />
+        </record>
         <record id="account_expense_demo" model="account.account">
             <field name="name">Expenses Demo</field>
             <field name="code">600001</field>
             <field name="account_type">expense</field>
             <field name="company_ids" eval="[Command.link(ref('base.main_company'))]" />
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_hebergement_restauration"
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_hebergement_restauration"
             />
         </record>
         <record id="product.product_product_12" model="product.product">
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_chaise_bois_textile" />
+            <field
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_chaise_bois_textile"
+            />
         </record>
         <record
             id="product.product_delivery_01_product_template"
             model="product.template"
         >
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_chaise_plastique" />
+            <field
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_chaise_plastique"
+            />
         </record>
         <record id="product.consu_delivery_03" model="product.product">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_table_representative"
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_table_representative"
             />
         </record>
         <record id="product.consu_delivery_01" model="product.product">
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_canape_textile" />
+            <field
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_canape_textile"
+            />
         </record>
         <record id="product.product_category_5" model="product.category">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_table_representative"
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_table_representative"
             />
         </record>
         <record id="product.product_category_4" model="product.category">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_assurance_service_bancaires_conseil_honoraires"
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_assurance_service_bancaires_conseil_honoraires"
             />
         </record>
         <record id="product.product_category_3" model="product.category">
-            <field name="carbon_in_is_manual">True</field>
             <field
-                name="carbon_in_factor_id"
-                ref="carbon_factor_assurance_service_bancaires_conseil_honoraires"
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_assurance_service_bancaires_conseil_honoraires"
             />
         </record>
         <record id="base.main_company" model="res.company">
-            <field name="carbon_in_is_manual">True</field>
-            <field name="carbon_in_factor_id" ref="carbon_factor_global_fallback" />
+            <field
+                name="carbon_in_distribution_id"
+                ref="carbon_distribution_global_fallback"
+            />
         </record>
 
         <!-- edit partner of a demo invoice to have an example of product.template computation.level

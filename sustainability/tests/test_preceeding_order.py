@@ -14,8 +14,9 @@ class TestPreceedingOrder(CarbonCommon):
                 "standard_price": 40.00,
                 "uom_id": cls.uom_hour.id,
                 "uom_po_id": cls.uom_hour.id,  # Ensures UoM categories match
-                "carbon_in_factor_id": cls.carbon_factor_physical.id,
-                "carbon_in_is_manual": True,
+                "carbon_in_distribution_id": cls.env["carbon.distribution"]
+                ._create_single_factor(cls.carbon_factor_physical)
+                .id,
             }
         )
 
@@ -73,8 +74,9 @@ class TestPreceedingOrder(CarbonCommon):
         self.env["product.category"].create(
             {
                 "name": "Test Product Category",
-                "carbon_in_is_manual": True,
-                "carbon_in_factor_id": self.carbon_factor_physical.id,
+                "carbon_in_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_physical)
+                .id,
             }
         )
 
@@ -119,8 +121,9 @@ class TestPreceedingOrder(CarbonCommon):
         product_category = self.env["product.category"].create(
             {
                 "name": "Test Product Category",
-                "carbon_in_is_manual": True,
-                "carbon_in_factor_id": self.carbon_factor_physical.id,
+                "carbon_in_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_physical)
+                .id,
             }
         )
         product = self.env["product.product"].create(
@@ -187,8 +190,9 @@ class TestPreceedingOrder(CarbonCommon):
         product_template = self.env["product.template"].create(
             {
                 "name": "Test Product Template",
-                "carbon_in_is_manual": True,
-                "carbon_in_factor_id": self.carbon_factor_physical.id,
+                "carbon_in_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_physical)
+                .id,
                 "uom_id": self.uom_hour.id,
                 "uom_po_id": self.uom_hour.id,
                 "attribute_line_ids": [
@@ -263,8 +267,9 @@ class TestPreceedingOrder(CarbonCommon):
                 "code": "TESTREV1234",
                 "account_type": "income",
                 "company_ids": [(6, 0, [self.env.company.id])],
-                "carbon_in_factor_id": self.carbon_factor_monetary.id,
-                "carbon_in_is_manual": True,
+                "carbon_in_distribution_id": self.env["carbon.distribution"]
+                ._create_single_factor(self.carbon_factor_monetary)
+                .id,
             }
         )
 

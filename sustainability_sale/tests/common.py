@@ -50,9 +50,9 @@ class CarbonSaleCommon(CarbonCommon):
                 uom_id=cls.kg_uom_id.id,
                 uom_po_id=cls.kg_uom_id.id,
                 list_price=100,
-                carbon_out_factor_id=cls.sale_carbon_factor_monetary_product_1.id,
-                carbon_out_is_manual=True,
-                carbon_out_mode="manual",
+                carbon_out_distribution_id=cls.env["carbon.distribution"]
+                ._create_single_factor(cls.sale_carbon_factor_monetary_product_1)
+                .id,
             )
         )
 

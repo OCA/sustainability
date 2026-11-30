@@ -51,8 +51,9 @@ class TestsFactorDomain(CarbonCommon):
             {
                 "name": "Test",
                 "uom_id": cls.uom_hour.id,
-                "carbon_in_is_manual": True,
-                "carbon_in_factor_id": cls.carbon_factor_physical.id,
+                "carbon_in_distribution_id": cls.env["carbon.distribution"]
+                ._create_single_factor(cls.carbon_factor_physical)
+                .id,
             }
         )
 
