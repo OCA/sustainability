@@ -57,11 +57,11 @@
                 />
                 <menuitem id="menu_distributions" name="Distributions" sequence="100">
                     <menuitem
-                        id="carbon_distribution_template_menu"
-                        name="Distribution Templates"
+                        id="carbon_distribution_menu"
+                        name="Distributions"
                         sequence="10"
                         groups="base.group_user"
-                        action="sustainability.carbon_distribution_template_action"
+                        action="sustainability.carbon_distribution_action"
                     />
                 </menuitem>
             </menuitem>

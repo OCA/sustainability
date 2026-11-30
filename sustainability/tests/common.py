@@ -103,12 +103,12 @@ class CarbonCommon(TransactionCase):
         cls.env.company.write(
             {
                 "currency_id": cls.currency_usd.id,
-                "carbon_in_distribution_line_ids": cls.env.company._carbon_distribution_line_commands(
-                    "in", cls.carbon_factor_default_fallback
-                ),
-                "carbon_out_distribution_line_ids": cls.env.company._carbon_distribution_line_commands(
-                    "out", cls.carbon_factor_default_fallback
-                ),
+                "carbon_in_distribution_id": cls.env["carbon.distribution"]
+                ._create_single_factor(cls.carbon_factor_default_fallback)
+                .id,
+                "carbon_out_distribution_id": cls.env["carbon.distribution"]
+                ._create_single_factor(cls.carbon_factor_default_fallback)
+                .id,
             }
         )
 

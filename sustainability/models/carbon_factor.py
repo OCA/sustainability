@@ -255,12 +255,9 @@ class CarbonFactor(models.Model):
 
     def _compute_distribution_template_qty(self):
         for factor in self:
-            template_ids = (
-                self.env["carbon.distribution.template"]
-                .search([("carbon_distribution_line_ids.factor_id", "=", factor.id)])
-                .ids
-            )
-            factor.distribution_template_qty = len(template_ids)
+            factor.distribution_template_qty = self.env[
+                "carbon.distribution"
+            ].search_count([("carbon_distribution_line_ids.factor_id", "=", factor.id)])
 
     def _compute_carbon_currency_id(self):
         for factor in self:
@@ -446,8 +443,7 @@ class CarbonFactor(models.Model):
         """
         Compute the total count of carbon factors for a given model.
 
-        This function reads data from distribution lines associated with given model,
-        and then calculates the total count of carbon factors for each item in the data.
+        Counts the `model` records whose distributions use each factor.
 
         Args:
             model (str, optional): The name of the model to compute the carbon factors count for.
@@ -455,16 +451,9 @@ class CarbonFactor(models.Model):
         Returns:
             dict: A dictionary where keys are factor ids and values are the total count of `model` for that id.
         """
-        distribution_lines = self.env["carbon.distribution.line"].read_group(
-            [("res_model", "=", model), ("factor_id", "in", self.ids)],
-            fields=[],
-            groupby=["factor_id", "res_id"],
-            lazy=False,
-        )
         total_count = defaultdict(int)
-        for line in distribution_lines:
-            total_count[line["factor_id"][0]] += 1
-
+        for factor in self:
+            total_count[factor.id] = len(factor._get_distribution_lines_res_ids(model))
         return total_count
 
     # --------------------------------------------
@@ -725,7 +714,7 @@ class CarbonFactor(models.Model):
             dict(
                 field="distribution_template_qty",
                 icon="fa-object-group",
-                string=cls.env._("Distribution Templates"),
+                string=cls.env._("Distributions"),
                 action="action_see_distribution_template_ids",
             ),
         ]
@@ -737,10 +726,17 @@ class CarbonFactor(models.Model):
     # --------------------------------------------
 
     def _get_distribution_lines_res_ids(self, model: str) -> list[int]:
-        distribution_lines = self.env["carbon.distribution.line"].search(
-            [("res_model", "=", model), ("factor_id", "in", self.ids)]
-        )
-        return list(set(distribution_lines.mapped("res_id")))
+        """Ids of the `model` records whose distributions use these factors"""
+        domain = [
+            (
+                f"carbon_{carbon_type}_distribution_id.carbon_distribution_line_ids.factor_id",
+                "in",
+                self.ids,
+            )
+            for carbon_type in self.env[model]._carbon_types
+        ]
+        domain = ["|"] * (len(domain) - 1) + domain
+        return self.env[model].search(domain).ids
 
     def action_see_child_ids(self):
         return self._generate_action(
@@ -813,13 +809,13 @@ class CarbonFactor(models.Model):
             records.action_recompute_carbon()
 
     def action_see_distribution_template_ids(self):
-        template_ids = (
-            self.env["carbon.distribution.template"]
+        distribution_ids = (
+            self.env["carbon.distribution"]
             .search([("carbon_distribution_line_ids.factor_id", "in", self.ids)])
             .ids
         )
         return self._generate_action(
-            title=_("Distribution Templates for"),
-            model="carbon.distribution.template",
-            ids=template_ids,
+            title=_("Distributions for"),
+            model="carbon.distribution",
+            ids=distribution_ids,
         )

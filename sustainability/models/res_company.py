@@ -57,10 +57,12 @@ class ResCompany(models.Model):
                         ],
                     }
                 )
+            distribution = self.env["carbon.distribution"].search(
+                [("name", "=", factor_name)], limit=1
+            ) or self.env["carbon.distribution"]._create_single_factor(carbon_factor)
             for carbon_type in self._carbon_types:
                 vals.setdefault(
-                    f"carbon_{carbon_type}_distribution_line_ids",
-                    self._carbon_distribution_line_commands(carbon_type, carbon_factor),
+                    f"carbon_{carbon_type}_distribution_id", distribution.id
                 )
 
         return super().create(vals_list)

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <data>
-        <record id="carbon_distribution_template_form" model="ir.ui.view">
-            <field name="name">carbon.distribution.template.form</field>
-            <field name="model">carbon.distribution.template</field>
+        <record id="carbon_distribution_form" model="ir.ui.view">
+            <field name="name">carbon.distribution.form</field>
+            <field name="model">carbon.distribution</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
@@ -20,23 +20,10 @@
                                 string="Distribution lines"
                                 name="carbon_distribution_lines"
                             >
-                                <field
-                                    context="{'default_carbon_type': 'template', 'default_res_model': 'carbon.distribution.template', 'default_res_id': id}"
-                                    force_save="1"
-                                    name="carbon_distribution_line_ids"
-                                >
+                                <field name="carbon_distribution_line_ids">
                                     <list editable="bottom">
                                         <field name="factor_id" />
                                         <field name="percentage" widget="percentage" />
-                                        <field
-                                            column_invisible="1"
-                                            name="carbon_type"
-                                        />
-                                        <field
-                                            force_save="1"
-                                            column_invisible="1"
-                                            name="res_model"
-                                        />
                                     </list>
                                 </field>
                             </page>
@@ -46,9 +33,9 @@
             </field>
         </record>
 
-        <record id="carbon_distribution_template_action" model="ir.actions.act_window">
-            <field name="name">Distribution Templates</field>
-            <field name="res_model">carbon.distribution.template</field>
+        <record id="carbon_distribution_action" model="ir.actions.act_window">
+            <field name="name">Distributions</field>
+            <field name="res_model">carbon.distribution</field>
             <field name="type">ir.actions.act_window</field>
             <field name="view_mode">list,form</field>
         </record>
