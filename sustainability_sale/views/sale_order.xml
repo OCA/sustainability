@@ -29,32 +29,20 @@
                         readonly="carbon_is_locked"
                     />
                     <field name="carbon_currency_id" column_invisible="1" />
-                    <field name="carbon_is_locked" column_invisible="1" />
-                    <button
-                        class="opacity-25"
-                        icon="fa-unlock"
-                        invisible="carbon_is_locked"
-                        name="action_switch_locked"
-                        title="Lock co2"
-                        type="object"
-                    />
-                    <button
-                        icon="fa-lock"
-                        invisible="not carbon_is_locked"
-                        name="action_switch_locked"
-                        title="Unlock co2"
-                        type="object"
+                    <field
+                        name="carbon_is_locked"
+                        string="CO2 Lock"
+                        widget="carbon_lock_button"
+                        nolabel="1"
+                        optional="hide"
                     />
                     <field
                         name="carbon_origin_json"
-                        column_invisible="1"
+                        string="CO2 Origin"
+                        widget="carbon_origin_button"
+                        nolabel="1"
                         force_save="1"
-                    />
-                    <button
-                        type="object"
-                        name="action_see_carbon_origin"
-                        icon="fa-question-circle"
-                        title="See carbon origin"
+                        optional="hide"
                     />
                 </xpath>
                 <xpath expr="//group[@name='sale_total']" position="inside">
