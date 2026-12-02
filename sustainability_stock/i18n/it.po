@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-25 15:47+0000\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -393,7 +393,7 @@ msgstr "Ricalcola CO2"
 #. module: sustainability_stock
 #: model:ir.model.fields,field_description:sustainability_stock.field_sustainability_stock_freight_computation__request_payload
 msgid "Request Payload"
-msgstr "Payload richiesta"
+msgstr "Contenuto richiesta"
 
 #. module: sustainability_stock
 #: model:ir.model.fields.selection,name:sustainability_stock.selection__res_company__carbon_freight_transport_mode__road
