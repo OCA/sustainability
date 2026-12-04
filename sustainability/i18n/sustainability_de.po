@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2025-09-09 11:10+0000\n"
 "Last-Translator: Jarl Mueller\n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -26,12 +27,6 @@ msgstr "%s (Kopie)"
 #: code:addons/sustainability/models/carbon_line_mixin.py:0
 msgid "%s lines couldn't be recomputed"
 msgstr "%s Zeilen konnten nicht neu berechnet werden"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
-msgid "(Distribution)"
-msgstr ""
 
 #. module: sustainability
 #: model_terms:ir.ui.view,arch_db:sustainability.res_config_settings_view_form
@@ -79,16 +74,11 @@ msgstr "Ein Mixin zum Hinzufügen von CO₂-Werten zu jedem Modell"
 #: model:ir.model.fields,help:sustainability.field_account_move_line__carbon_debt
 #: model:ir.model.fields,help:sustainability.field_carbon_line_mixin__carbon_debt
 msgid ""
-"A positive value means that your system's debt grows, a negative value means"
-" it shrinks"
+"A positive value means that your system's debt grows, a negative value means "
+"it shrinks"
 msgstr ""
-"Ein positiver Wert bedeutet, dass die CO₂-Schuld Ihres Systems wächst, ein negativer Wert bedeutet, dass sie sinkt"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
-msgid "A uom_id must be provided for _get_uom_filtered_factors_domain"
-msgstr ""
+"Ein positiver Wert bedeutet, dass die CO₂-Schuld Ihres Systems wächst, ein "
+"negativer Wert bedeutet, dass sie sinkt"
 
 #. module: sustainability
 #. odoo-python
@@ -98,12 +88,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_tree
 msgid "Account"
 msgstr "Konto"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Account Move"
-msgstr ""
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__account_move_qty
@@ -247,8 +231,9 @@ msgid ""
 "Allows defining a default characterization for the chosen approach for the "
 "default nomenclature. For example, for \"Energy\" -> \"Non-operated\""
 msgstr ""
-"Ermöglicht die Festlegung einer Standardcharakterisierung für den gewählten Ansatz der Standardnomenklatur. "
-"Zum Beispiel: für „Energie“ → „Nicht betrieben“"
+"Ermöglicht die Festlegung einer Standardcharakterisierung für den gewählten "
+"Ansatz der Standardnomenklatur. Zum Beispiel: für „Energie“ → „Nicht "
+"betrieben“"
 
 #. module: sustainability
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_tree
@@ -418,6 +403,11 @@ msgid "CO2 Equivalent"
 msgstr "CO2-Äquivalent"
 
 #. module: sustainability
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
+msgid "CO2 Settings"
+msgstr ""
+
+#. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_account_bank_statement_line__carbon_uncertainty_value
 #: model:ir.model.fields,field_description:sustainability.field_account_move__carbon_uncertainty_value
 #: model:ir.model.fields,field_description:sustainability.field_account_move_line__carbon_uncertainty_value
@@ -478,11 +468,6 @@ msgid "Carbon Distribution Line"
 msgstr ""
 
 #. module: sustainability
-#: model:ir.model,name:sustainability.model_carbon_distribution_template
-msgid "Carbon Distribution Template"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model,name:sustainability.model_carbon_factor
 msgid "Carbon Emission Factor"
 msgstr "CO2-Emissionsfaktor"
@@ -538,11 +523,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/sustainability/models/carbon_line_mixin.py:0
 msgid "Carbon Footprint for %s"
-msgstr ""
-
-#. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__carbon_has_valid_distribution
-msgid "Carbon Has Valid Distribution"
 msgstr ""
 
 #. module: sustainability
@@ -613,7 +593,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sustainability.field_account_bank_statement_line__carbon_line_origin_qty
 #: model:ir.model.fields,field_description:sustainability.field_account_move__carbon_line_origin_qty
 #: model:ir.model.fields,field_description:sustainability.field_carbon_common_mixin__carbon_line_origin_qty
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__carbon_line_origin_qty
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__carbon_line_origin_qty
 #: model:ir.model.fields,field_description:sustainability.field_carbon_mixin__carbon_line_origin_qty
 #: model:ir.model.fields,field_description:sustainability.field_product_category__carbon_line_origin_qty
@@ -636,7 +615,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sustainability.field_account_bank_statement_line__carbon_origin_child_ids
 #: model:ir.model.fields,field_description:sustainability.field_account_move__carbon_origin_child_ids
 #: model:ir.model.fields,field_description:sustainability.field_carbon_common_mixin__carbon_origin_child_ids
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__carbon_origin_child_ids
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__carbon_origin_child_ids
 #: model:ir.model.fields,field_description:sustainability.field_carbon_mixin__carbon_origin_child_ids
 #: model:ir.model.fields,field_description:sustainability.field_product_category__carbon_origin_child_ids
@@ -659,7 +637,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sustainability.field_account_bank_statement_line__carbon_origin_child_qty
 #: model:ir.model.fields,field_description:sustainability.field_account_move__carbon_origin_child_qty
 #: model:ir.model.fields,field_description:sustainability.field_carbon_common_mixin__carbon_origin_child_qty
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__carbon_origin_child_qty
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__carbon_origin_child_qty
 #: model:ir.model.fields,field_description:sustainability.field_carbon_mixin__carbon_origin_child_qty
 #: model:ir.model.fields,field_description:sustainability.field_product_category__carbon_origin_child_qty
@@ -776,18 +753,6 @@ msgstr "Anzahl Kontenplan-Einträge"
 
 #. module: sustainability
 #. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Chart of Account"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Chart of Account for"
-msgstr "Kontenplan für"
-
-#. module: sustainability
-#. odoo-python
 #: code:addons/sustainability/models/carbon_line_mixin.py:0
 msgid "Check server logs for more details"
 msgstr "Überprüfen Sie die Serverprotokolle für weitere Details"
@@ -801,18 +766,6 @@ msgstr "Untergeordnet"
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__child_qty
 msgid "Child Qty"
 msgstr "Menge der Untereinträge"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Child factors for"
-msgstr "Unterfaktoren für"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Children Factors"
-msgstr "Untergeordnete Faktoren"
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_type__code
@@ -905,11 +858,6 @@ msgid "Compute and display CO2e values directly in purchase orders"
 msgstr "CO₂e-Werte direkt in Bestellungen berechnen und anzeigen"
 
 #. module: sustainability
-#: model_terms:ir.ui.view,arch_db:sustainability.res_config_settings_view_form
-msgid "Compute and display CO2e values directly in sales orders"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__carbon_compute_method
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_value__carbon_compute_method
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_factor_filter
@@ -928,8 +876,6 @@ msgid "Configuration"
 msgstr ""
 
 #. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
 #: model:ir.model,name:sustainability.model_res_partner
 msgid "Contact"
 msgstr ""
@@ -979,7 +925,6 @@ msgstr "Erstellt am"
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__create_uid
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__create_uid
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__create_uid
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__create_uid
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__create_uid
@@ -1000,7 +945,6 @@ msgstr "Erstellt von"
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__create_date
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__create_date
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__create_date
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__create_date
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__create_date
@@ -1122,7 +1066,6 @@ msgstr "CO₂e-Werte auf Produktetiketten anzeigen"
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__display_name
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__display_name
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__display_name
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__display_name
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__display_name
@@ -1143,63 +1086,10 @@ msgid "Display Name"
 msgstr "Anzeigename"
 
 #. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
 #: model:ir.model.fields,field_description:sustainability.field_carbon_line_origin__distribution
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_tree
 msgid "Distribution"
 msgstr "Verteilung"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
-#: model:ir.model.fields,field_description:sustainability.field_account_account__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_account_account__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_carbon_mixin__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_carbon_mixin__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_category__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_category__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_product__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_product__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_supplierinfo__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_supplierinfo__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_template__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_product_template__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_company__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_company__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_country__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_country__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_partner__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_partner__carbon_out_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_users__carbon_in_distribution_template_id
-#: model:ir.model.fields,field_description:sustainability.field_res_users__carbon_out_distribution_template_id
-msgid "Distribution Template"
-msgstr ""
-
-#. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_factor__distribution_template_qty
-msgid "Distribution Template Qty"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-#: model:ir.actions.act_window,name:sustainability.carbon_distribution_template_action
-#: model:ir.ui.menu,name:sustainability.carbon_distribution_template_menu
-msgid "Distribution Templates"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Distribution Templates for"
-msgstr ""
-
-#. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__carbon_distribution_line_ids
-#: model_terms:ir.ui.view,arch_db:sustainability.carbon_distribution_template_form
-msgid "Distribution lines"
-msgstr ""
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_account_account__carbon_in_distribution_line_ids
@@ -1236,11 +1126,6 @@ msgid "Distribution values must sum up to 1 (current value: %s)"
 msgstr "Verteilungswerte müssen sich zu 1 summieren (aktueller Wert: %s)"
 
 #. module: sustainability
-#: model:ir.ui.menu,name:sustainability.menu_distributions
-msgid "Distributions"
-msgstr ""
-
-#. module: sustainability
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_factor_form
 msgid "Do you really want to erase the precision value?"
 msgstr "Möchten Sie den Präzisionswert wirklich löschen?"
@@ -1257,6 +1142,7 @@ msgstr "Dokumente"
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_filter
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_tree
 #: model_terms:ir.ui.view,arch_db:sustainability.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
 msgid "Emission Factor"
 msgstr "Emissionsfaktor"
 
@@ -1376,8 +1262,7 @@ msgstr "Beispiele"
 
 #. module: sustainability
 #: model:ir.model.fields,help:sustainability.field_sustainability_nomenclature__name
-msgid ""
-"Examples: Carbon Balance, GHG Protocol, ISO/TR 14069, Regulatory Method"
+msgid "Examples: Carbon Balance, GHG Protocol, ISO/TR 14069, Regulatory Method"
 msgstr ""
 "Beispiele: CO₂-Bilanz, GHG-Protokoll, ISO/TR 14069, Regulatorische Methode"
 
@@ -1394,12 +1279,15 @@ msgid ""
 "Examples: Direct emissions from fixed combustion sources, Upstream freight "
 "transport"
 msgstr ""
-"Beispiele: Direkte Emissionen aus stationären Verbrennungsquellen, Upstream-Gütertransport"
+"Beispiele: Direkte Emissionen aus stationären Verbrennungsquellen, Upstream-"
+"Gütertransport"
 
 #. module: sustainability
 #: model:ir.model.fields,help:sustainability.field_sustainability_approach_characterization__name
 msgid "Examples: Operated, Non-operated, Supported, Non-operated, Unsupported"
-msgstr "Beispiele: Betrieben, Nicht betrieben, Unterstützt, Nicht betrieben, Nicht unterstützt"
+msgstr ""
+"Beispiele: Betrieben, Nicht betrieben, Unterstützt, Nicht betrieben, Nicht "
+"unterstützt"
 
 #. module: sustainability
 #: model:ir.model.fields,help:sustainability.field_sustainability_approach__name
@@ -1503,12 +1391,6 @@ msgid "Field %s is used by multiple buttons"
 msgstr ""
 
 #. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
-msgid "Field %s not exists in model %s"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__message_follower_ids
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__message_follower_ids
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__message_follower_ids
@@ -1598,7 +1480,6 @@ msgstr "Hoch"
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__id
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__id
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__id
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__id
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__id
@@ -1760,12 +1641,6 @@ msgid "Journal"
 msgstr ""
 
 #. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Journal Entries"
-msgstr "Buchungszeilen"
-
-#. module: sustainability
 #: model:ir.model,name:sustainability.model_account_move
 #: model:ir.model.fields,field_description:sustainability.field_carbon_line_origin__move_id
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_filter
@@ -1787,13 +1662,7 @@ msgid "Label"
 msgstr "Bezeichnung"
 
 #. module: sustainability
-#: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_filter
-msgid "Last Three Years"
-msgstr "Letzte drei Jahre"
-
-#. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__write_uid
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__write_uid
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__write_uid
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__write_uid
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__write_uid
@@ -1814,7 +1683,6 @@ msgstr "Zuletzt aktualisiert von"
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__write_date
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__write_date
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__write_date
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__write_date
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__write_date
@@ -1930,12 +1798,6 @@ msgstr "Nachrichten"
 #. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
-msgid "Missing carbon distribution for %s (carbon type: %s)"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
 msgid "Missing carbon factor for %s (carbon type: %s)"
 msgstr "Fehlender CO2-Faktor für %s (CO2-Typ: %s)"
 
@@ -1947,6 +1809,7 @@ msgstr ""
 #. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
 msgid "Mode"
 msgstr "Modus"
 
@@ -2028,11 +1891,6 @@ msgid "Module Sustainability Purchase Stock"
 msgstr ""
 
 #. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_res_config_settings__module_sustainability_sale
-msgid "Module Sustainability Sale"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_res_config_settings__module_sustainability_stock
 msgid "Module Sustainability Stock"
 msgstr ""
@@ -2079,7 +1937,6 @@ msgid "NF3 (kgCO2e)"
 msgstr ""
 
 #. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__name
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor__name
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__name
 #: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__name
@@ -2146,7 +2003,9 @@ msgstr "Noch keine Aktionen!"
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
 msgid "No fallback found for this record (company value will be used instead)"
-msgstr "Kein Fallback für diesen Eintrag gefunden (Unternehmenswert wird stattdessen verwendet)"
+msgstr ""
+"Kein Fallback für diesen Eintrag gefunden (Unternehmenswert wird stattdessen "
+"verwendet)"
 
 #. module: sustainability
 #: model_terms:ir.actions.act_window,help:sustainability.sustainability_scenario_window_action
@@ -2363,7 +2222,8 @@ msgstr "Wählen Sie ein Datum zum Sperren"
 #. odoo-python
 #: code:addons/sustainability/models/carbon_factor.py:0
 msgid "Please enter all the required type for the following date (%s)"
-msgstr "Bitte geben Sie alle erforderlichen Typen für das folgende Datum ein (%s)"
+msgstr ""
+"Bitte geben Sie alle erforderlichen Typen für das folgende Datum ein (%s)"
 
 #. module: sustainability
 #: model_terms:ir.ui.view,arch_db:sustainability.carbon_line_origin_filter
@@ -2391,39 +2251,14 @@ msgid "Product Categ Qty"
 msgstr "Produktkategorie-Menge"
 
 #. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Categories"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Categories for"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model,name:sustainability.model_product_category
 #: model:ir.model.fields,field_description:sustainability.field_carbon_line_origin__move_line_product_category_id
 msgid "Product Category"
 msgstr "Produktkategorie"
 
 #. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__product_product_qty
-#: model:ir.model.fields,field_description:sustainability.field_carbon_factor__product_product_qty
-msgid "Product Product Qty"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Supplier Info"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Supplier Infos"
+#: model:ir.model.fields,field_description:sustainability.field_carbon_factor__product_qty
+msgid "Product Qty"
 msgstr ""
 
 #. module: sustainability
@@ -2442,43 +2277,9 @@ msgid "Product Template"
 msgstr ""
 
 #. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_template__product_template_qty
-#: model:ir.model.fields,field_description:sustainability.field_carbon_factor__product_template_qty
-msgid "Product Template Qty"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_distribution_template.py:0
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Templates"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_distribution_template.py:0
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Templates for"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model,name:sustainability.model_product_product
 msgid "Product Variant"
 msgstr "Produktvariante"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_distribution_template.py:0
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Variants"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_distribution_template.py:0
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid "Product Variants for"
-msgstr ""
 
 #. module: sustainability
 #. odoo-python
@@ -2505,6 +2306,7 @@ msgstr ""
 #. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
 msgid "Purchases"
 msgstr "Einkäufe"
 
@@ -2512,6 +2314,18 @@ msgstr "Einkäufe"
 #: model:ir.model.fields,field_description:sustainability.field_carbon_line_origin__quantity
 msgid "Quantity"
 msgstr "Menge"
+
+#. module: sustainability
+#: model:ir.model.fields,field_description:sustainability.field_carbon_factor__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_carbon_factor_contributor__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_carbon_factor_database__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_carbon_factor_value__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_sustainability_action__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_sustainability_action_plan__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_sustainability_nomenclature_sub_category__rating_ids
+#: model:ir.model.fields,field_description:sustainability.field_sustainability_scenario__rating_ids
+msgid "Ratings"
+msgstr ""
 
 #. module: sustainability
 #: model:ir.actions.server,name:sustainability.action_recompute_carbon_account_move
@@ -2558,20 +2372,10 @@ msgid "Res"
 msgstr "Ress."
 
 #. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__res_in_id
-msgid "Res In"
-msgstr ""
-
-#. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__res_model_id
 #: model:ir.model.fields,field_description:sustainability.field_carbon_line_origin__res_model_id
 msgid "Res Model"
 msgstr "Ressourcenmodell"
-
-#. module: sustainability
-#: model:ir.model.fields,field_description:sustainability.field_carbon_distribution_line__res_out_id
-msgid "Res Out"
-msgstr ""
 
 #. module: sustainability
 #: model:ir.model.fields,field_description:sustainability.field_carbon_line_origin__res_id
@@ -2623,6 +2427,7 @@ msgstr "SMS-Zustellfehler"
 #. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
 msgid "Sales"
 msgstr "Verkäufe"
 
@@ -2692,6 +2497,7 @@ msgstr ""
 #. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
 msgid "Set"
 msgstr "Festlegen"
 
@@ -2715,11 +2521,6 @@ msgstr "CO2e im Kassensystem anzeigen"
 #: model_terms:ir.ui.view,arch_db:sustainability.res_config_settings_view_form
 msgid "Show CO2e in Purchase"
 msgstr "CO2e in Einkäufen anzeigen"
-
-#. module: sustainability
-#: model_terms:ir.ui.view,arch_db:sustainability.res_config_settings_view_form
-msgid "Show CO2e in Sales"
-msgstr ""
 
 #. module: sustainability
 #: model_terms:ir.ui.view,arch_db:sustainability.res_config_settings_view_form
@@ -2858,11 +2659,6 @@ msgid "Sustainability Scenario"
 msgstr "Nachhaltigkeitsszenario"
 
 #. module: sustainability
-#: model:ir.model.fields.selection,name:sustainability.selection__carbon_distribution_line__carbon_type__template
-msgid "Template"
-msgstr ""
-
-#. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_factor.py:0
 msgid ""
@@ -2874,38 +2670,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
 msgid ""
-"The total percentage of distribution lines must be equal to 100% (for carbon"
-" `in`)"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_mixin.py:0
-msgid ""
-"The total percentage of distribution lines must be equal to 100% (for carbon"
-" `out`)"
-msgstr ""
-"Der Gesamtprozentsatz der Verteilungslinien muss 100 % betragen (für Kohlenstoff `out`)"
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_distribution_template.py:0
-msgid ""
-"The total percentage of distribution lines must be equal to 100% (for "
-"template)"
+"The total percentage of distribution lines must be equal to 100% (for carbon "
+"`in`)"
 msgstr ""
 
 #. module: sustainability
 #: model_terms:ir.actions.act_window,help:sustainability.carbon_factor_action
 msgid "This is the emission factors dashboard"
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_factor.py:0
-msgid ""
-"To compute a carbon cost, you must pass: either a quantity and a unit of "
-"measure or a price and a currency (+ an optional date)"
 msgstr ""
 
 #. module: sustainability
@@ -2915,8 +2686,9 @@ msgid ""
 "Inputs...) guiding the characterizations (Physical control, Operational "
 "control...)"
 msgstr ""
-"Zum Verwalten von Kategorien der regulatorischen Methode (Energie, Nicht-Energie, "
-"Inputs...), die die Charakterisierungen (Physische Kontrolle, Operative Kontrolle...) leiten"
+"Zum Verwalten von Kategorien der regulatorischen Methode (Energie, Nicht-"
+"Energie, Inputs...), die die Charakterisierungen (Physische Kontrolle, "
+"Operative Kontrolle...) leiten"
 
 #. module: sustainability
 #: model:ir.model.fields,help:sustainability.field_account_account__carbon_in_use_distribution
@@ -2956,9 +2728,11 @@ msgid "Total CO2"
 msgstr "Gesamt CO₂"
 
 #. module: sustainability
+#: model_terms:ir.ui.view,arch_db:sustainability.view_in_invoice_bill_tree_inherit
 #: model_terms:ir.ui.view,arch_db:sustainability.view_invoice_tree_inherit
 #: model_terms:ir.ui.view,arch_db:sustainability.view_move_form
 #: model_terms:ir.ui.view,arch_db:sustainability.view_move_line_tree
+#: model_terms:ir.ui.view,arch_db:sustainability.view_out_invoice_tree_inherit
 msgid "Total CO2 Balance"
 msgstr "Gesamt CO₂-Bilanz"
 
@@ -3044,6 +2818,7 @@ msgstr "Unsicherheitswert"
 #. module: sustainability
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
+#: model_terms:ir.ui.view,arch_db:sustainability.view_country_form
 msgid "Undefined"
 msgstr "Nicht definiert"
 
@@ -3233,7 +3008,8 @@ msgid ""
 "You can not change the compute method if some values miss currency/unit of "
 "measure"
 msgstr ""
-"Sie können die Berechnungsmethode nicht ändern, wenn einigen Werten Währung/Maßeinheit fehlt"
+"Sie können die Berechnungsmethode nicht ändern, wenn einigen Werten Währung/"
+"Maßeinheit fehlt"
 
 #. module: sustainability
 #: model_terms:ir.actions.act_window,help:sustainability.carbon_factor_action
@@ -3244,15 +3020,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/sustainability/models/carbon_factor.py:0
 msgid "You can only select either a Country or a Country Group, not both."
-msgstr ""
-
-#. module: sustainability
-#. odoo-python
-#: code:addons/sustainability/models/carbon_line_mixin.py:0
-msgid ""
-"You cannot recompute carbon for this line as it would impact a locked "
-"period. Please change the following lock dates to proceed: CO2e Computation "
-"Lock Date (%(lock_date)s)."
 msgstr ""
 
 #. module: sustainability
@@ -3310,3 +3077,25 @@ msgstr ""
 #: model:uom.uom,name:sustainability.uom_tep
 msgid "tep"
 msgstr ""
+
+#~ msgid "Chart of Account for"
+#~ msgstr "Kontenplan für"
+
+#~ msgid "Child factors for"
+#~ msgstr "Unterfaktoren für"
+
+#~ msgid "Children Factors"
+#~ msgstr "Untergeordnete Faktoren"
+
+#~ msgid "Journal Entries"
+#~ msgstr "Buchungszeilen"
+
+#~ msgid "Last Three Years"
+#~ msgstr "Letzte drei Jahre"
+
+#~ msgid ""
+#~ "The total percentage of distribution lines must be equal to 100% (for "
+#~ "carbon `out`)"
+#~ msgstr ""
+#~ "Der Gesamtprozentsatz der Verteilungslinien muss 100 % betragen (für "
+#~ "Kohlenstoff `out`)"

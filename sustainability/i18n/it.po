@@ -78,8 +78,8 @@ msgstr "Mixin utilizzato per aggiungere valori di carbonio a qualsiasi modello"
 #: model:ir.model.fields,help:sustainability.field_account_move_line__carbon_debt
 #: model:ir.model.fields,help:sustainability.field_carbon_line_mixin__carbon_debt
 msgid ""
-"A positive value means that your system's debt grows, a negative value means"
-" it shrinks"
+"A positive value means that your system's debt grows, a negative value means "
+"it shrinks"
 msgstr ""
 "Un valore positivo indica che il debito del sistema aumenta, un valore "
 "negativo indica che diminuisce"
@@ -1271,8 +1271,7 @@ msgstr "Esempi"
 
 #. module: sustainability
 #: model:ir.model.fields,help:sustainability.field_sustainability_nomenclature__name
-msgid ""
-"Examples: Carbon Balance, GHG Protocol, ISO/TR 14069, Regulatory Method"
+msgid "Examples: Carbon Balance, GHG Protocol, ISO/TR 14069, Regulatory Method"
 msgstr ""
 "Esempi: bilancio del carbonio, GHG Protocol, ISO/TR 14069, metodo normativo"
 
@@ -2688,8 +2687,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/sustainability/models/carbon_mixin.py:0
 msgid ""
-"The total percentage of distribution lines must be equal to 100% (for carbon"
-" `in`)"
+"The total percentage of distribution lines must be equal to 100% (for carbon "
+"`in`)"
 msgstr ""
 "La percentuale totale delle righe di distribuzione deve essere pari al 100% "
 "(per il carbonio `in`)"
@@ -3040,7 +3039,8 @@ msgstr "Ora puoi creare il tuo primo fattore di emissione<br>"
 #. odoo-python
 #: code:addons/sustainability/models/carbon_factor.py:0
 msgid "You can only select either a Country or a Country Group, not both."
-msgstr "È possibile selezionare un Paese o un gruppo di Paesi, ma non entrambi."
+msgstr ""
+"È possibile selezionare un Paese o un gruppo di Paesi, ma non entrambi."
 
 #. module: sustainability
 #. odoo-python
