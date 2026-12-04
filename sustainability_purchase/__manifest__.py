@@ -1,6 +1,6 @@
 {
     "name": "Sustainability Purchase",
-    "version": "18.0.1.6.1",
+    "version": "18.0.1.6.2",
     "author": "MCO2, Open Net Sàrl, Odoo Community Association (OCA)",
     "maintainers": ["jguenat", "bonnetadam", "jacopobacci"],
     "development_status": "Production/Stable",
