@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime, time
+from datetime import date, datetime, time
 
 from dateutil.rrule import MONTHLY, rrule, rruleset
 
@@ -88,7 +88,8 @@ class ResCompany(models.Model):
                     MONTHLY,
                     bymonthday=(-1),
                     dtstart=last_account_move_date,
-                    until=datetime.now(),
+                    # Exclude today, its month may not be over
+                    until=datetime.combine(date.today(), time.min),
                 )
             )
             date_set.exdate(last_account_move_date)

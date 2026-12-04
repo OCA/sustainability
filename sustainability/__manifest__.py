@@ -61,6 +61,7 @@
     "assets": {
         "web.assets_backend": [
             "sustainability/static/src/js/tours/*.js",
+            "sustainability/static/src/components/**/*",
         ],
     },
     "installable": True,

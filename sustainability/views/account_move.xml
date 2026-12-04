@@ -11,12 +11,6 @@
                     position="after"
                 >
                     <field column_invisible="1" name="carbon_currency_id" />
-                    <field column_invisible="1" name="carbon_is_locked" />
-                    <field
-                        force_save="1"
-                        column_invisible="1"
-                        name="carbon_origin_json"
-                    />
                     <field column_invisible="1" name="carbon_debit" />
                     <field column_invisible="1" name="carbon_credit" />
                     <field column_invisible="1" name="carbon_balance" />
@@ -30,20 +24,12 @@
                         optional="hide"
                         readonly="carbon_is_locked"
                     />
-                    <button
-                        class="opacity-25"
-                        icon="fa-unlock"
-                        invisible="carbon_is_locked"
-                        name="action_switch_locked"
-                        title="Lock co2"
-                        type="object"
-                    />
-                    <button
-                        icon="fa-lock"
-                        invisible="not carbon_is_locked"
-                        name="action_switch_locked"
-                        title="Unlock co2"
-                        type="object"
+                    <field
+                        name="carbon_is_locked"
+                        string="CO2 Lock"
+                        widget="carbon_lock_button"
+                        nolabel="1"
+                        optional="hide"
                     />
                     <field
                         force_save="1"
@@ -59,11 +45,13 @@
                         optional="hide"
                         readonly="carbon_is_locked"
                     />
-                    <button
-                        icon="fa-question-circle"
-                        name="action_see_carbon_origin"
-                        title="See CO2 value origin"
-                        type="object"
+                    <field
+                        name="carbon_origin_json"
+                        string="CO2 Origin"
+                        widget="carbon_origin_button"
+                        nolabel="1"
+                        force_save="1"
+                        optional="hide"
                     />
                 </xpath>
                 <xpath expr="//field[@name='amount_residual']" position="after">
@@ -99,31 +87,20 @@
                         optional="hide"
                         sum="Total CO2 Balance"
                     />
-                    <button
-                        class="opacity-25"
-                        icon="fa-unlock"
-                        invisible="carbon_is_locked"
-                        name="action_switch_locked"
-                        title="Lock co2"
-                        type="object"
-                    />
-                    <button
-                        icon="fa-lock"
-                        invisible="not carbon_is_locked"
-                        name="action_switch_locked"
-                        title="Unlock co2"
-                        type="object"
-                    />
-                    <button
-                        icon="fa-question-circle"
-                        name="action_see_carbon_origin"
-                        title="See CO2 value origin"
-                        type="object"
+                    <field
+                        name="carbon_is_locked"
+                        string="CO2 Lock"
+                        widget="carbon_lock_button"
+                        nolabel="1"
+                        optional="hide"
                     />
                     <field
-                        force_save="1"
-                        column_invisible="1"
                         name="carbon_origin_json"
+                        string="CO2 Origin"
+                        widget="carbon_origin_button"
+                        nolabel="1"
+                        force_save="1"
+                        optional="hide"
                     />
                     <field column_invisible="1" name="carbon_currency_id" />
                 </xpath>

@@ -197,13 +197,21 @@ class CarbonLineOrigin(models.Model):
     @api.depends("value", "res_id", "res_model")
     def _compute_signed_value(self):
         for origin in self:
-            origin.signed_value = origin.value * origin.get_record().get_carbon_sign()
+            record = origin.get_record()
+            if not record:
+                origin.signed_value = 0
+                continue
+            origin.signed_value = origin.value * record.get_carbon_sign()
 
     @api.depends("uncertainty_value", "res_id", "res_model")
     def _compute_signed_uncertainty_value(self):
         for origin in self:
+            record = origin.get_record()
+            if not record:
+                origin.signed_uncertainty_value = 0
+                continue
             origin.signed_uncertainty_value = (
-                origin.uncertainty_value * origin.get_record().get_carbon_sign()
+                origin.uncertainty_value * record.get_carbon_sign()
             )
 
     @api.depends(

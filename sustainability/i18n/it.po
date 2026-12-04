@@ -1713,8 +1713,9 @@ msgid "Last Updated on"
 msgstr "Ultimo aggiornamento il"
 
 #. module: sustainability
-#: model_terms:ir.ui.view,arch_db:sustainability.view_move_form
-msgid "Lock co2"
+#. odoo-javascript
+#: code:addons/sustainability/static/src/components/carbon_button_field/carbon_button_field.esm.js:0
+msgid "Lock CO2"
 msgstr "Blocca CO₂"
 
 #. module: sustainability
@@ -2493,8 +2494,8 @@ msgid "Search Scenarios"
 msgstr "Cerca scenari"
 
 #. module: sustainability
-#: model_terms:ir.ui.view,arch_db:sustainability.view_move_form
-#: model_terms:ir.ui.view,arch_db:sustainability.view_move_line_tree
+#. odoo-javascript
+#: code:addons/sustainability/static/src/components/carbon_button_field/carbon_button_field.esm.js:0
 msgid "See CO2 value origin"
 msgstr "Visualizza l'origine del valore di CO2"
 
@@ -2857,8 +2858,9 @@ msgid "Unit of measure"
 msgstr "Unità di misura"
 
 #. module: sustainability
-#: model_terms:ir.ui.view,arch_db:sustainability.view_move_form
-msgid "Unlock co2"
+#. odoo-javascript
+#: code:addons/sustainability/static/src/components/carbon_button_field/carbon_button_field.esm.js:0
+msgid "Unlock CO2"
 msgstr "Sblocca la CO2"
 
 #. module: sustainability
